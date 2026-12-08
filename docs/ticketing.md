@@ -31,6 +31,15 @@ Do not infer a repository's workflow from another repository. In particular, do 
 The host injects a ticketing port. The planner receives only its read operations; the executor receives the full port after policy authorization.
 
 ```ts
+interface Issue {
+  number: number;
+  title: string;
+  body: string;
+  url: string;
+  state: "open" | "closed";
+  labels: string[];
+}
+
 interface TicketingPort {
   inspectRepository(input: {
     repository: string;
