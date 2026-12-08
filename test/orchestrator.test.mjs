@@ -35,7 +35,7 @@ test("runs the authorized plan through injected ports", async () => {
 
 test("does not execute a blocked plan", async () => {
   const { ports: dependencies, calls } = ports({
-    policy: { async authorize() { calls.push("authorize"); return { allowed: false, reason: "approval required" }; } },
+    policy: { async authorize() { return { allowed: false, reason: "approval required" }; } },
   });
   const result = await createOrchestrator(dependencies).run("do the task");
 
