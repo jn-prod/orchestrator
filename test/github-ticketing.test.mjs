@@ -64,7 +64,7 @@ test("inspects repository labels and issue form contents", async () => {
     if (url.pathname === "/repos/acme/project/contents/AGENTS.md") {
       return response({
         encoding: "base64",
-        content: Buffer.from("# Repository rules\\n").toString("base64"),
+        content: Buffer.from("# Repository rules\n").toString("base64"),
       });
     }
     if (url.pathname.endsWith("/feature.yml")) {
@@ -89,7 +89,7 @@ test("inspects repository labels and issue form contents", async () => {
     { path: ".github/ISSUE_TEMPLATE/feature.yml", content: template },
   ]);
   assert.deepEqual(result.contributionGuides, [
-    { path: "AGENTS.md", content: "# Repository rules\\n" },
+    { path: "AGENTS.md", content: "# Repository rules\n" },
   ]);
   assert.equal(calls.length, 5);
   assert.equal(calls[0].options.headers.Authorization, "Bearer test-token");

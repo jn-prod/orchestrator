@@ -9,6 +9,6 @@
   "packageManager": "pnpm@12.26.0",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/orchestrator.mjs"
+    "check": "node --check src/orchestrator.mjs && node --check src/adapters/github-ticketing.mjs"
   }
 }
