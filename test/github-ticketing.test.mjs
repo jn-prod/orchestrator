@@ -37,6 +37,17 @@ test("inspects repository labels and issue form contents", async () => {
         { name: "config.yml", path: ".github/ISSUE_TEMPLATE/config.yml", type: "file" },
       ]);
     }
+    if (url.pathname === "/repos/acme/project/contents") {
+      return response([
+        { name: "AGENTS.md", path: "AGENTS.md", type: "file" },
+      ]);
+    }
+    if (url.pathname === "/repos/acme/project/contents/AGENTS.md") {
+      return response({
+        encoding: "base64",
+        content: Buffer.from("# Repository rules\\n").toString("base64"),
+      });
+    }
     if (url.pathname.endsWith("/feature.yml")) {
       return response({
         encoding: "base64",
@@ -57,7 +68,10 @@ test("inspects repository labels and issue form contents", async () => {
   assert.deepEqual(result.issueTemplates, [
     { path: ".github/ISSUE_TEMPLATE/feature.yml", content: template },
   ]);
-  assert.equal(calls.length, 3);
+  assert.deepEqual(result.contributionGuides, [
+    { path: "AGENTS.md", content: "# Repository rules\\n" },
+  ]);
+  assert.equal(calls.length, 5);
   assert.equal(calls[0].options.headers.Authorization, "Bearer test-token");
 });
 

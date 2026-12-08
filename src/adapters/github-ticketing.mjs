@@ -105,13 +105,14 @@ export function createGitHubTicketingAdapter({
   return Object.freeze({
     async inspectRepository({ repository, signal }) {
       const path = repositoryPath(repository);
-      const [labels, templates] = await Promise.all([
+      const [labels, templates, root] = await Promise.all([
         request(`/repos/${path}/labels?per_page=100`, { signal }),
         request(`/repos/${path}/contents/.github/ISSUE_TEMPLATE`, { signal })
           .catch((error) => {
             if (error.status === 404) return [];
             throw error;
           }),
+        request(`/repos/${path}/contents`, { signal }),
       ]);
 
       const templateFiles = (templates ?? []).filter(
@@ -140,6 +141,23 @@ export function createGitHubTicketingAdapter({
         }),
       );
 
+      const guideNames = new Set(["AGENTS.md", "CONTRIBUTING.md", "GOVERNANCE.md"]);
+      const guideFiles = (root ?? []).filter(
+        (file) => file.type === "file" && guideNames.has(file.name),
+      );
+      const contributionGuides = await Promise.all(
+        guideFiles.map(async (file) => {
+          const content = await request(`/repos/${path}/contents/${file.path}`, { signal });
+          return {
+            path: file.path,
+            content:
+              content.encoding === "base64"
+                ? Buffer.from(content.content, "base64").toString("utf8")
+                : content.content ?? "",
+          };
+        }),
+      );
+
       return {
         repository,
         labels: (labels ?? []).map(({ name, description }) => ({
@@ -147,6 +165,7 @@ export function createGitHubTicketingAdapter({
           description: description ?? "",
         })),
         issueTemplates,
+        contributionGuides,
       };
     },
 

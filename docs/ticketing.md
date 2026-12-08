@@ -18,7 +18,7 @@ A plan may be constructed in memory to execute the current request. It is transi
 
 Before creating an issue, the agent must:
 
-1. Inspect the target repository's issue forms/templates, labels and contribution or governance guidance.
+1. Inspect the target repository's issue forms/templates, labels, `AGENTS.md`, `CONTRIBUTING.md` and `GOVERNANCE.md` when present.
 2. Search open and closed issues for an existing item covering the same need.
 3. Use the repository's existing template and labels.
 4. If no template exists, create a concise issue with context, expected outcome and acceptance criteria, using only existing labels.
@@ -38,6 +38,7 @@ interface TicketingPort {
   }): Promise<{
     labels: Array<{ name: string; description?: string }>;
     issueTemplates: Array<{ path: string; content: string }>;
+    contributionGuides: Array<{ path: string; content: string }>;
   }>;
 
   findIssues(input: {
