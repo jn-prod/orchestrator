@@ -54,4 +54,4 @@ pnpm test
 pnpm check
 ```
 
-The GitHub adapter is dependency-free and receives its token and fetch implementation from the host application.
+The GitHub adapter is dependency-free. The host application supplies its token, fetch implementation and explicit allowlist of repositories it may manage; no repository is enabled by default.

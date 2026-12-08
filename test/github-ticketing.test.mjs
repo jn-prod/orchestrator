@@ -21,8 +21,27 @@ function mockFetch(handler) {
   return { fetchImpl, calls };
 }
 
-test("requires host-provided credentials", () => {
+test("requires host-provided credentials and an explicit repository allowlist", () => {
   assert.throws(() => createGitHubTicketingAdapter(), /token/);
+  assert.throws(
+    () => createGitHubTicketingAdapter({ token: "test-token" }),
+    /allowedRepositories/,
+  );
+});
+
+test("rejects repositories outside the host allowlist", async () => {
+  const adapter = createGitHubTicketingAdapter({
+    token: "test-token",
+    allowedRepositories: ["acme/project"],
+    fetchImpl: async () => {
+      throw new Error("No request should be sent");
+    },
+  });
+
+  await assert.rejects(
+    adapter.findIssues({ repository: "acme/other", query: "ticketing" }),
+    /allowlist/,
+  );
 });
 
 test("inspects repository labels and issue form contents", async () => {
@@ -58,6 +77,7 @@ test("inspects repository labels and issue form contents", async () => {
   });
   const adapter = createGitHubTicketingAdapter({
     token: "test-token",
+    allowedRepositories: ["acme/project"],
     fetchImpl,
     apiBaseUrl: "https://api.github.test",
   });
@@ -93,6 +113,7 @@ test("searches before creating and returns an existing exact-title issue", async
   });
   const adapter = createGitHubTicketingAdapter({
     token: "test-token",
+    allowedRepositories: ["acme/project"],
     fetchImpl,
     apiBaseUrl: "https://api.github.test",
   });
@@ -125,6 +146,7 @@ test("creates a new issue when no exact-title duplicate exists", async () => {
   });
   const adapter = createGitHubTicketingAdapter({
     token: "test-token",
+    allowedRepositories: ["acme/project"],
     fetchImpl,
     apiBaseUrl: "https://api.github.test",
   });
@@ -156,6 +178,7 @@ test("updates an issue through the GitHub API", async () => {
   });
   const adapter = createGitHubTicketingAdapter({
     token: "test-token",
+    allowedRepositories: ["acme/project"],
     fetchImpl,
     apiBaseUrl: "https://api.github.test",
   });

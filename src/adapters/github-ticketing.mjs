@@ -12,6 +12,27 @@ function repositoryPath(repository) {
   return repository.split("/").map(encodeURIComponent).join("/");
 }
 
+function createRepositoryGuard(allowedRepositories) {
+  if (!Array.isArray(allowedRepositories) || allowedRepositories.length === 0) {
+    throw new TypeError("allowedRepositories must be a non-empty array");
+  }
+
+  const allowed = new Set(
+    allowedRepositories.map((repository) => {
+      repositoryPath(repository);
+      return repository;
+    }),
+  );
+
+  return (repository) => {
+    const path = allowedRepositoryPath(repository);
+    if (!allowed.has(repository)) {
+      throw new Error("Repository is not in the host allowlist");
+    }
+    return path;
+  };
+}
+
 function normalizeIssue(issue) {
   return {
     number: issue.number,
@@ -35,6 +56,7 @@ export function createGitHubTicketingAdapter({
   token,
   fetchImpl = globalThis.fetch,
   apiBaseUrl = DEFAULT_API_BASE_URL,
+  allowedRepositories,
 } = {}) {
   if (typeof token !== "string" || token.trim().length === 0) {
     throw new TypeError("A GitHub token must be supplied by the host");
@@ -46,6 +68,7 @@ export function createGitHubTicketingAdapter({
     throw new TypeError("apiBaseUrl must be an HTTPS URL");
   }
 
+  const allowedRepositoryPath = createRepositoryGuard(allowedRepositories);
   const baseUrl = apiBaseUrl.replace(/\/$/, "");
 
   async function request(path, { method = "GET", body, signal } = {}) {
@@ -80,7 +103,7 @@ export function createGitHubTicketingAdapter({
   }
 
   async function findIssues({ repository, query, state = "open", signal }) {
-    const path = repositoryPath(repository);
+    const path = allowedRepositoryPath(repository);
     if (typeof query !== "string" || query.trim().length === 0) {
       throw new TypeError("query must be a non-empty string");
     }
@@ -104,7 +127,7 @@ export function createGitHubTicketingAdapter({
 
   return Object.freeze({
     async inspectRepository({ repository, signal }) {
-      const path = repositoryPath(repository);
+      const path = allowedRepositoryPath(repository);
       const [labels, templates, root] = await Promise.all([
         request(`/repos/${path}/labels?per_page=100`, { signal }),
         request(`/repos/${path}/contents/.github/ISSUE_TEMPLATE`, { signal })
@@ -178,7 +201,7 @@ export function createGitHubTicketingAdapter({
       labels = [],
       signal,
     }) {
-      const path = repositoryPath(repository);
+      const path = allowedRepositoryPath(repository);
       if (typeof title !== "string" || title.trim().length === 0) {
         throw new TypeError("title must be a non-empty string");
       }
@@ -203,7 +226,7 @@ export function createGitHubTicketingAdapter({
     },
 
     async updateIssue({ repository, issueNumber, changes, signal }) {
-      const path = repositoryPath(repository);
+      const path = allowedRepositoryPath(repository);
       if (!Number.isInteger(issueNumber) || issueNumber < 1) {
         throw new TypeError("issueNumber must be a positive integer");
       }

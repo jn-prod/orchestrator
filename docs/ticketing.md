@@ -28,7 +28,7 @@ Do not infer a repository's workflow from another repository. In particular, do 
 
 ## Port contract
 
-The host injects a ticketing port. The planner receives only its read operations; the executor receives the full port after policy authorization.
+The host injects a ticketing port. The planner receives only its read operations; the executor receives the full port after policy authorization. The GitHub adapter also requires an explicit allowlist of repositories from host configuration; it cannot mutate an arbitrary repository merely because the token can access it.
 
 ```ts
 interface Issue {
@@ -79,7 +79,7 @@ interface TicketingPort {
 }
 ```
 
-The GitHub adapter is a transport adapter, not a project manager. It discovers repository conventions and exposes GitHub Issues operations. It does not create local task state.
+The GitHub adapter is a transport adapter, not a project manager. It discovers repository conventions and exposes GitHub Issues operations. It does not create local task state. The host must configure the repository allowlist and supply credentials with the minimum required permissions.
 
 ## Authorization
 
