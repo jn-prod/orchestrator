@@ -2,7 +2,7 @@
 
 A runtime for composing an agent from independent capabilities, domain context, private memory adapters and execution tools.
 
-This repository contains the orchestration layer only. It is not a capability catalogue, a domain knowledge base or a personal memory store.
+This repository contains the orchestration layer only. It is not a capability catalogue, a domain knowledge base, a personal memory store or a project-management database.
 
 ## Architecture
 
@@ -11,26 +11,47 @@ User request
     |
     v
 Orchestrator runtime
-    |-- Context adapters       <- domain repositories (for example, gluten)
-    |-- Capability adapters    <- capacities
+    |-- Context adapters       <- domain repositories
+    |-- Capability adapters    <- capability repositories
     |-- Memory adapters        <- private memory, injected at runtime
     |-- Model / planner
     |-- Policy and approvals
+    |-- Ticketing adapter      <- GitHub Issues
     '-- Tool adapters
 ```
 
 The runtime coordinates these ports. It does not own their data.
 
+## Work tracking
+
+GitHub Issues is the only persistent work tracker.
+
+- Work concerning this repository is tracked in its GitHub Issues.
+- Work concerning a managed repository is tracked in that repository's GitHub Issues.
+- The orchestrator inspects repository-specific issue templates, labels and contribution guidance before creating an issue, and searches for duplicates.
+- Cross-repository work uses linked issues in each owning repository.
+- No TODO, PLAN, task-list or backlog files are maintained in this repository or managed repositories.
+- Execution plans are ephemeral. They are not persisted to files or durable memory.
+
+See [the ticketing contract](docs/ticketing.md).
+
 ## Boundaries
 
 - **orchestrator** owns execution flow, dependency composition, policy enforcement and adapter contracts.
-- **capacities** owns reusable, domain-agnostic capabilities (skills and their resources).
-- **domain repositories** own domain-specific knowledge and workflows.
-- **memory** remains private. It must never be copied, vendored, submoduled or referenced by a public source artifact.
-- The orchestrator must not depend on a specific domain repository or expose private context in logs, prompts, fixtures or tests.
+- Capability repositories own reusable, domain-agnostic capabilities (skills and their resources).
+- Domain repositories own domain-specific knowledge and workflows.
+- Private memory remains separately configured. It must never be copied, vendored, submoduled or referenced by a public source artifact.
+- The orchestrator must not expose private context in logs, prompts, fixtures or tests.
 
-The runtime consumes capabilities and memory through configured adapters. No private repository URL, token or personal data belongs in this repository.
+No private repository URL, token or personal data belongs in this repository.
 
-## Status
+## Development
 
-Initial architecture scaffold. Provider/model integrations, concrete capability loading, memory storage and tool adapters are intentionally not selected yet.
+Requires Node.js 26.
+
+```sh
+pnpm test
+pnpm check
+```
+
+The GitHub adapter is dependency-free and receives its token and fetch implementation from the host application.

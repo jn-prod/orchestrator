@@ -4,6 +4,7 @@ const requiredMethods = {
   planner: ["plan"],
   policy: ["authorize"],
   executor: ["execute"],
+  ticketing: ["inspectRepository", "findIssues", "createIssue", "updateIssue"],
 };
 
 function assertPorts(ports) {
@@ -34,6 +35,11 @@ function assertPorts(ports) {
 export function createOrchestrator(ports) {
   assertPorts(ports);
 
+  const readOnlyTicketing = Object.freeze({
+    inspectRepository: ports.ticketing.inspectRepository,
+    findIssues: ports.ticketing.findIssues,
+  });
+
   return Object.freeze({
     async run(input, { signal } = {}) {
       if (typeof input !== "string" || input.trim().length === 0) {
@@ -52,6 +58,7 @@ export function createOrchestrator(ports) {
         context,
         memory,
         capabilities: availableCapabilities,
+        ticketing: readOnlyTicketing,
         signal,
       });
 
@@ -79,13 +86,13 @@ export function createOrchestrator(ports) {
         context,
         memory,
         capabilities: loadedCapabilities,
+        ticketing: ports.ticketing,
         signal,
       });
 
       if (ports.memory) {
         await ports.memory.record({
           input: request,
-          plan,
           result,
           signal,
         });
