@@ -1,0 +1,14 @@
+{
+  "name": "@jn-prod/orchestrator",
+  "version": "0.1.0",
+  "description": "Domain-agnostic runtime for composing AI agents from capabilities, context and tools",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/orchestrator.mjs"
+  }
+}
