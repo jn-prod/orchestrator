@@ -25,7 +25,7 @@ function createRepositoryGuard(allowedRepositories) {
   );
 
   return (repository) => {
-    const path = allowedRepositoryPath(repository);
+    const path = repositoryPath(repository);
     if (!allowed.has(repository)) {
       throw new Error("Repository is not in the host allowlist");
     }
