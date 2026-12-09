@@ -34,6 +34,31 @@ node examples/minimal-run.mjs
 
 Run the integration tests with `pnpm test`. The example's public port contracts and lifecycle are described in [docs/ports.md](docs/ports.md).
 
+Representative output:
+
+```json
+{
+  "result": {
+    "status": "completed",
+    "result": {
+      "decision": "review-required",
+      "matchedRule": "rule-17",
+      "capability": "review-change"
+    }
+  },
+  "trace": [
+    "context.load",
+    "memory.retrieve",
+    "capabilities.discover",
+    "planner.plan",
+    "capabilities.load",
+    "policy.authorize",
+    "executor.execute",
+    "memory.record"
+  ]
+}
+```
+
 ## Work tracking
 
 GitHub Issues is the only persistent work tracker.
