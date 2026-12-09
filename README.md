@@ -22,6 +22,18 @@ Orchestrator runtime
 
 The runtime coordinates these ports. It does not own their data.
 
+## Runnable example
+
+The example composes the real runtime with deterministic, synthetic adapters. It exercises context retrieval, capability discovery/loading, planning, policy authorization, execution and optional memory recording. It uses no LLM, network, credentials or private repository.
+
+Requires Node.js 26.
+
+```sh
+node examples/minimal-run.mjs
+```
+
+Run the integration tests with `pnpm test`. The example's public port contracts and lifecycle are described in [docs/ports.md](docs/ports.md).
+
 ## Work tracking
 
 GitHub Issues is the only persistent work tracker.
