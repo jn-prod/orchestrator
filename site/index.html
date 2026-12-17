@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Public, static discovery registry for Nicolas Jouanno's LLM agents.">
+    <title>Agents · Nicolas Jouanno</title>
+  </head>
+  <body>
+    <main>
+      <h1>Agents</h1>
+      <p>Public discovery and declarative definitions for agents composed from independently maintained repositories.</p>
+      <p>This site is static. It publishes metadata and instructions; it does not execute agents, proxy GitHub, store credentials, or provide a hosted MCP server.</p>
+      <h2>Machine-readable entry points</h2>
+      <ul>
+        <li><a href="/llms.txt">LLM instructions</a></li>
+        <li><a href="/agents.json">Agent registry</a></li>
+        <li><a href="/.well-known/agent.json">Agent discovery metadata</a></li>
+        <li><a href="/schemas/agent.schema.json">Agent definition schema</a></li>
+      </ul>
+      <h2>Available agents</h2>
+      <ul>
+        <li><a href="/agents/general.json">General</a> — composes the published context and capability sources.</li>
+        <li><a href="/agents/gluten.json">Gluten</a> — uses the Gluten domain context and its domain-specific skills.</li>
+        <li><a href="/agents/frontend.json">Frontend</a> — uses the Capacities frontend and design-system skills.</li>
+      </ul>
+      <h2>Execution model</h2>
+      <p>Clients provide their own model, tools, authentication, execution environment and approval UX. Public repository reads need no secret. GitHub writes require client-provided authentication and explicit permissions. Code execution requires a client-provided runtime.</p>
+      <p>Source: <a href="https://github.com/jn-prod/orchestrator">jn-prod/orchestrator</a>.</p>
+    </main>
+  </body>
+</html>
