@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "Nicolas Jouanno Agents",
+  "description": "Static discovery metadata for public, declarative LLM agents.",
+  "registry": "https://agents.nicolasjouanno.com/agents.json",
+  "instructions": "https://agents.nicolasjouanno.com/llms.txt",
+  "definitionSchema": "https://agents.nicolasjouanno.com/schemas/agent.schema.json",
+  "hosting": {
+    "type": "static",
+    "provider": "GitHub Pages",
+    "dynamicExecution": false,
+    "hostedMcp": false
+  }
+}
