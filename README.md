@@ -11,8 +11,9 @@ User request
     |
     v
 Orchestrator runtime
-    |-- Context adapters       <- domain repositories
-    |-- Capability adapters    <- capability repositories
+    |-- Context adapters       <- functional domain repositories
+    |-- Capability adapters    <- domain-agnostic capability repositories
+    |-- Composition profiles   <- apply capabilities to an application context
     |-- Memory adapters        <- private memory, injected at runtime
     |-- Model / planner
     |-- Policy and approvals
@@ -20,7 +21,7 @@ Orchestrator runtime
     '-- Tool adapters
 ```
 
-The runtime coordinates these ports. It does not own their data.
+The runtime coordinates these ports. It does not own their data. A composition profile such as `frontend` selects reusable capabilities from `capacities` for frontend work; it does not make Capacities a frontend domain repository. The same capability catalogue can be composed with other projects and functional domains.
 
 ## Public agent registry
 
@@ -82,7 +83,7 @@ See [the ticketing contract](docs/ticketing.md).
 
 - **orchestrator** owns execution flow, dependency composition, policy enforcement and adapter contracts.
 - Capability repositories own reusable, domain-agnostic capabilities (skills and their resources).
-- Domain repositories own domain-specific knowledge and workflows.
+- Domain repositories own functional domain-specific knowledge and workflows.
 - Private memory remains separately configured. It must never be copied, vendored, submoduled or referenced by a public source artifact.
 - The orchestrator must not expose private context in logs, prompts, fixtures or tests.
 
