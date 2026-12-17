@@ -11,6 +11,8 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "scripts/validate-agent-registry.mjs"
+      - "package.json"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
