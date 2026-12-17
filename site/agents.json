@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agents.nicolasjouanno.com/schemas/registry.schema.json",
+  "schemaVersion": "1.0.0",
+  "name": "Nicolas Jouanno Agent Registry",
+  "description": "Static registry of declarative agents and their public context and capability sources.",
+  "agents": [
+    {
+      "id": "general",
+      "version": "1.0.0",
+      "definition": "https://agents.nicolasjouanno.com/agents/general.json"
+    },
+    {
+      "id": "gluten",
+      "version": "1.0.0",
+      "definition": "https://agents.nicolasjouanno.com/agents/gluten.json"
+    },
+    {
+      "id": "frontend",
+      "version": "1.0.0",
+      "definition": "https://agents.nicolasjouanno.com/agents/frontend.json"
+    }
+  ]
+}
