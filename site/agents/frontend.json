@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agents.nicolasjouanno.com/schemas/agent.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "frontend",
+  "version": "1.0.0",
+  "description": "Specialized agent definition for frontend engineering, design systems, accessibility and motion.",
+  "contexts": [],
+  "capabilities": [
+    {
+      "id": "capacities-frontend",
+      "repository": "https://github.com/jn-prod/capacities",
+      "catalog": "https://github.com/jn-prod/capacities/tree/main/skills",
+      "skills": [
+        "https://raw.githubusercontent.com/jn-prod/capacities/main/skills/frontend/SKILL.md",
+        "https://raw.githubusercontent.com/jn-prod/capacities/main/skills/design/SKILL.md",
+        "https://raw.githubusercontent.com/jn-prod/capacities/main/skills/accessibility/SKILL.md",
+        "https://raw.githubusercontent.com/jn-prod/capacities/main/skills/motion/SKILL.md"
+      ]
+    }
+  ],
+  "tools": {
+    "required": [],
+    "optional": ["github.read", "github.write", "runtime.execute"]
+  },
+  "policy": {
+    "default": "deny",
+    "permissions": {
+      "github.read": "allow",
+      "github.write": "require-approval",
+      "runtime.execute": "require-approval"
+    }
+  }
+}
