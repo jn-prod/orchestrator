@@ -16,14 +16,17 @@ GitHub Pages distributes documents; it does not run the Orchestrator runtime. Th
 - `/schemas/agent.schema.json`: agent definition contract.
 - `/schemas/registry.schema.json`: registry contract.
 
-## Agent definition model
+## Composition model
 
-Each agent definition declares:
+An agent definition separates three concerns:
 
-- `contexts`: domain repositories and their public entry points.
-- `capabilities`: capability repositories, catalogues and individual skills.
-- `tools`: client-provided tools that may be required or optional.
-- `policy`: intended default-deny behavior and permission requirements.
+- `contexts`: source repositories and entry points that provide domain-specific knowledge.
+- `capabilities`: reusable, domain-agnostic skills and capability catalogues.
+- `composition`: the application context in which selected capabilities are intended to be applied.
+
+A composition does not turn a capability repository into a business domain. For example, `frontend` is a composition profile: it applies reusable skills from `capacities` to frontend engineering work. `capacities` remains domain-agnostic and can be reused with other application contexts. `gluten`, by contrast, provides a functional domain context and its domain-specific knowledge and skills.
+
+The general agent can compose available domain contexts and reusable capabilities according to the request. The specialized definitions are reusable presets, not separate runtimes.
 
 Definitions are descriptive configuration. They do not grant tool access and cannot enforce permissions by themselves. A client runtime must validate the definition, resolve only trusted sources, enforce the policy and obtain approval before consequential operations.
 
@@ -47,19 +50,6 @@ Code execution requires a runtime supplied by the client, such as a local proces
 
 - Orchestrator owns the registry, schemas, definitions and orchestration contracts.
 - Gluten owns its domain knowledge and domain-specific skills.
-- Capacities owns its reusable frontend and design-system skills.
+- Capacities owns reusable, domain-agnostic capabilities that can be applied across functional domains and application contexts.
 
 The registry links to these repositories; it does not vendor or duplicate their contents.
-
-## Deployment
-
-The GitHub Actions workflow validates the registry on pull requests and deploys `site/` on pushes to `main`.
-
-One-time repository setup:
-
-1. In **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
-2. Add `agents.nicolasjouanno.com` as the custom domain if it is not already configured.
-3. Configure the DNS record using GitHub Pages' current custom-domain instructions.
-4. Enforce HTTPS once GitHub Pages has issued the certificate.
-
-The `site/CNAME` file declares the intended custom domain. DNS and repository Pages settings are external configuration and are not changed by this repository workflow.
