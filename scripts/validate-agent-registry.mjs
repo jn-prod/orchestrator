@@ -29,6 +29,13 @@ for (const entry of registry.agents) {
   assert.ok(Array.isArray(agent.tools.optional));
   assert.equal(agent.policy.default, "deny");
 
+  if (agent.composition) {
+    assert.equal(typeof agent.composition.targetContext, "string");
+    assert.ok(agent.composition.targetContext.length > 0);
+    assert.equal(typeof agent.composition.description, "string");
+    assert.ok(agent.composition.description.length > 0);
+  }
+
   for (const context of agent.contexts) {
     assert.ok(context.repository.startsWith("https://github.com/"));
     assert.ok(context.entrypoint.startsWith("https://"));
