@@ -3,11 +3,15 @@
   "schemaVersion": "1.0.0",
   "id": "frontend",
   "version": "1.0.0",
-  "description": "Specialized agent definition for frontend engineering, design systems, accessibility and motion.",
+  "description": "Composition profile that applies reusable, domain-agnostic Capacities skills to frontend engineering work.",
+  "composition": {
+    "targetContext": "frontend",
+    "description": "Applies selected cross-domain capabilities to frontend engineering tasks; the target context is not a separate domain knowledge repository."
+  },
   "contexts": [],
   "capabilities": [
     {
-      "id": "capacities-frontend",
+      "id": "capacities",
       "repository": "https://github.com/jn-prod/capacities",
       "catalog": "https://github.com/jn-prod/capacities/tree/main/skills",
       "skills": [
