@@ -22,6 +22,12 @@ Orchestrator runtime
 
 The runtime coordinates these ports. It does not own their data.
 
+## Public agent registry
+
+The `site/` directory is the static public distribution for GitHub Pages. It publishes the agent registry, versioned declarative definitions, JSON Schemas, and LLM discovery instructions. The site does not host a runtime, dynamic API, MCP server or credentials. Client environments provide model access, authenticated GitHub tools, execution and approval enforcement. See [public distribution](docs/public-distribution.md).
+
+The Pages workflow deploys `site/` after registry validation. Configure the repository's Pages source as **GitHub Actions** and point the `agents.nicolasjouanno.com` DNS record to GitHub Pages using GitHub's documented custom-domain setup.
+
 ## Runnable example
 
 The example composes the real runtime with deterministic, synthetic adapters. It exercises context retrieval, capability discovery/loading, planning, policy authorization, execution and optional memory recording. It uses no LLM, network, credentials or private repository.
