@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agents.nicolasjouanno.com/schemas/agent.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "gluten",
+  "version": "1.0.0",
+  "description": "Specialized agent definition for questions and workflows concerning gluten-free food, products and restaurants in France and the EU.",
+  "contexts": [
+    {
+      "id": "gluten",
+      "repository": "https://github.com/jn-prod/gluten",
+      "entrypoint": "https://gluten.nicolasjouanno.com/llms.txt",
+      "resources": [
+        "https://gluten.nicolasjouanno.com/world-model.json",
+        "https://gluten.nicolasjouanno.com/assertion.schema.json"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "gluten-skills",
+      "repository": "https://github.com/jn-prod/gluten",
+      "catalog": "https://github.com/jn-prod/gluten/tree/main/skills",
+      "skills": [
+        "https://raw.githubusercontent.com/jn-prod/gluten/main/skills/gluten-reference/SKILL.md",
+        "https://raw.githubusercontent.com/jn-prod/gluten/main/skills/gluten-check/SKILL.md",
+        "https://raw.githubusercontent.com/jn-prod/gluten/main/skills/resto-check/SKILL.md",
+        "https://raw.githubusercontent.com/jn-prod/gluten/main/skills/gluten-trace-investigation/SKILL.md",
+        "https://raw.githubusercontent.com/jn-prod/gluten/main/skills/gluten-trace-escalation/SKILL.md"
+      ]
+    }
+  ],
+  "tools": {
+    "required": [],
+    "optional": ["web.fetch", "github.read", "github.write", "runtime.execute"]
+  },
+  "policy": {
+    "default": "deny",
+    "permissions": {
+      "web.fetch": "allow",
+      "github.read": "allow",
+      "github.write": "require-approval",
+      "runtime.execute": "require-approval"
+    }
+  }
+}
