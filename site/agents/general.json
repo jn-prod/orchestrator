@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agents.nicolasjouanno.com/schemas/agent.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "general",
+  "version": "1.0.0",
+  "description": "General entry point that can combine the published Gluten domain context and Capacities skills according to the request.",
+  "contexts": [
+    {
+      "id": "gluten",
+      "repository": "https://github.com/jn-prod/gluten",
+      "entrypoint": "https://gluten.nicolasjouanno.com/llms.txt",
+      "resources": [
+        "https://gluten.nicolasjouanno.com/world-model.json",
+        "https://gluten.nicolasjouanno.com/assertion.schema.json"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "capacities",
+      "repository": "https://github.com/jn-prod/capacities",
+      "catalog": "https://github.com/jn-prod/capacities/tree/main/skills",
+      "skills": [
+        "https://raw.githubusercontent.com/jn-prod/capacities/main/skills/frontend/SKILL.md",
+        "https://raw.githubusercontent.com/jn-prod/capacities/main/skills/design/SKILL.md",
+        "https://raw.githubusercontent.com/jn-prod/capacities/main/skills/accessibility/SKILL.md",
+        "https://raw.githubusercontent.com/jn-prod/capacities/main/skills/motion/SKILL.md"
+      ]
+    }
+  ],
+  "tools": {
+    "required": [],
+    "optional": ["github.read", "github.write", "runtime.execute"]
+  },
+  "policy": {
+    "default": "deny",
+    "permissions": {
+      "github.read": "allow",
+      "github.write": "require-approval",
+      "runtime.execute": "require-approval"
+    }
+  }
+}
