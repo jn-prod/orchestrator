@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agents.nicolasjouanno.com/schemas/agent.schema.json",
+  "title": "Agent Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "version", "description", "contexts", "capabilities", "tools", "policy"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "description": { "type": "string", "minLength": 1 },
+    "contexts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "repository", "entrypoint"],
+        "properties": {
+          "id": { "type": "string" },
+          "repository": { "type": "string", "format": "uri" },
+          "entrypoint": { "type": "string", "format": "uri" },
+          "resources": { "type": "array", "items": { "type": "string", "format": "uri" } }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "repository", "catalog"],
+        "properties": {
+          "id": { "type": "string" },
+          "repository": { "type": "string", "format": "uri" },
+          "catalog": { "type": "string", "format": "uri" },
+          "skills": { "type": "array", "items": { "type": "string", "format": "uri" } }
+        }
+      }
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "optional"],
+      "properties": {
+        "required": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "optional": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default", "permissions"],
+      "properties": {
+        "default": { "const": "deny" },
+        "permissions": {
+          "type": "object",
+          "additionalProperties": { "enum": ["allow", "require-approval", "deny"] }
+        }
+      }
+    }
+  }
+}
