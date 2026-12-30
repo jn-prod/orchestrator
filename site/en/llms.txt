@@ -48,9 +48,21 @@ Outdoor event discovery (MTB rides first) over distributed public sources, sourc
 - Real examples: [full response](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-vannes-fevrier-2027.json), [hard cases](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/evenements-cas-durs.json)
 - Source: [jn-prod/outdoor](https://github.com/jn-prod/outdoor). Skill and schema license still to be decided.
 
-## Intended composition
+## Compositions
 
-"Objectif sportif" (in preparation) will cross all three domains: a coeliac athlete declares a goal, finds the events that prepare it, reads their readiness, and prepares nutrition for each trip. Today: nutrition live, events experimental, training in preparation.
+### `gluten-check` (live)
+
+Check whether a product sold in France or the EU contains gluten, from its label (claims, ingredients, traces) and, in case of doubt, its barcode. A composition of the nutrition domain alone, declared in the manifest with its entry points, resources and skills at the domain's canonical URLs. Skills and rules are in French; the entry point below carries the full procedure in English.
+
+- Procedure: skill [gluten-check](https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md), or the "Checking a product" section of the [EN entry point](https://gluten.nicolasjouanno.com/en/llms.txt) ([FR](https://gluten.nicolasjouanno.com/llms.txt)) for a client that reads only one URL.
+- Rules and grounding: [gluten-check.json](https://gluten.nicolasjouanno.com/gluten-check.json) (decision table, each rule with its assertions), [world-model.json](https://gluten.nicolasjouanno.com/world-model.json) (sourced, dated assertions), [evaluation.json](https://gluten.nicolasjouanno.com/evaluation.json) (golden cases).
+- Associated skills: [gluten-reference](https://gluten.nicolasjouanno.com/skills/gluten-reference/SKILL.md) for the factual grounding, [gluten-trace-investigation](https://gluten.nicolasjouanno.com/skills/gluten-trace-investigation/SKILL.md) to investigate a precautionary statement, [gluten-trace-escalation](https://gluten.nicolasjouanno.com/skills/gluten-trace-escalation/SKILL.md) to prepare a factual report with no automatic sending.
+
+Cautious verdict: contains / doubt / probably gluten-free, the most cautious wins; rules and assertions cited, unknowns explicit. No medical advice, no guarantee: "probably gluten-free" is the best possible verdict.
+
+### `objectif-sportif` (in preparation)
+
+"Objectif sportif" will cross all three domains: a coeliac athlete declares a goal, finds the events that prepare it, reads their readiness, and prepares nutrition for each trip. Today: nutrition live, events experimental, training in preparation; no composition entry point is declared yet, infer nothing from it.
 
 ## Agent definitions
 

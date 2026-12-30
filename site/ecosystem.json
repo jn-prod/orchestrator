@@ -86,6 +86,28 @@
   ],
   "compositions": [
     {
+      "id": "gluten-check",
+      "name": "Gluten check",
+      "status": "live",
+      "description": "Composition du domaine nutrition : vérifier si un produit vendu en France ou dans l'UE contient du gluten, d'après son étiquette (mentions, ingrédients, traces) et, en cas de doute, son code-barres. Verdict prudent (contient / doute / probablement sans gluten), règles et assertions citées, inconnues explicites ; une mention de précaution peut être investiguée puis, si les faits le justifient, faire l'objet d'un signalement préparé sans envoi automatique. Pas de conseil médical, pas de garantie.",
+      "domains": ["nutrition"],
+      "entrypoints": [
+        { "rel": "llms", "lang": "fr", "url": "https://gluten.nicolasjouanno.com/llms.txt" },
+        { "rel": "llms", "lang": "en", "url": "https://gluten.nicolasjouanno.com/en/llms.txt" }
+      ],
+      "resources": [
+        { "id": "gluten-check-rules", "url": "https://gluten.nicolasjouanno.com/gluten-check.json", "description": "Table de décision complète de vérification de produit, chaque règle avec ses assertions." },
+        { "id": "world-model", "url": "https://gluten.nicolasjouanno.com/world-model.json", "description": "Toutes les assertions, sources résolues (titre, URL, localisation, citation exacte)." },
+        { "id": "evaluation", "url": "https://gluten.nicolasjouanno.com/evaluation.json", "description": "Cas dorés pour évaluer un agent qui lit ce contexte." }
+      ],
+      "skills": [
+        { "id": "gluten-check", "url": "https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md", "description": "Vérifier si un produit est sans gluten d'après son étiquette." },
+        { "id": "gluten-reference", "url": "https://gluten.nicolasjouanno.com/skills/gluten-reference/SKILL.md", "description": "Répondre à une question factuelle ou chiffrée en citant le contexte." },
+        { "id": "gluten-trace-investigation", "url": "https://gluten.nicolasjouanno.com/skills/gluten-trace-investigation/SKILL.md", "description": "Enquêter sur une mention de précaution liée au gluten." },
+        { "id": "gluten-trace-escalation", "url": "https://gluten.nicolasjouanno.com/skills/gluten-trace-escalation/SKILL.md", "description": "Préparer un signalement factuel, sans envoi automatique." }
+      ]
+    },
+    {
       "id": "objectif-sportif",
       "name": "Objectif sportif",
       "status": "in-preparation",

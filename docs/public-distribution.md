@@ -11,7 +11,7 @@ GitHub Pages distributes documents; it does not run the Orchestrator runtime. Th
 - `/`: human-readable entry point.
 - `/llms.txt`: ecosystem instructions for LLM clients (French, primary).
 - `/en/llms.txt`: ecosystem instructions for LLM clients (English).
-- `/ecosystem.json`: versioned ecosystem manifest — the three domains (nutrition, training, outdoor events), their statuses, canonical URLs, skills and licenses. The registry indexes; it owns no domain content. A domain declared `in-preparation` publishes no entrypoint yet. A domain declared `experimental` publishes its entrypoint, skill and schema from its own repository; the manifest only references them. Its coverage is not yet proven and its license may still be undecided.
+- `/ecosystem.json`: versioned ecosystem manifest — the three domains (nutrition, training, outdoor events), their statuses, canonical URLs, skills and licenses, and the compositions that assemble them. The registry indexes; it owns no domain content. A domain declared `in-preparation` publishes no entrypoint yet. A domain declared `experimental` publishes its entrypoint, skill and schema from its own repository; the manifest only references them. Its coverage is not yet proven and its license may still be undecided. Compositions follow the same status semantics: a `live` composition only assembles live domains and references their canonical entrypoints, resources and skills (for example `gluten-check`, over the nutrition domain); a composition `in-preparation` publishes no links yet.
 - `/agents.json`: versioned agent registry.
 - `/.well-known/agent.json`: discovery metadata.
 - `/agents/{id}.json`: declarative agent definition.
