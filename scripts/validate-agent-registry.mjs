@@ -61,7 +61,7 @@ for (const entry of registry.agents) {
 // not publish entrypoints, resources or skills yet; a live domain must
 // publish all three at canonical https URLs with a license; an experimental
 // domain publishes entrypoints, resources and skills under its canonical
-// base (a path under the registry until it earns a subdomain), but its
+// base in its own repository, but its
 // license may still be undecided and its coverage unproven. Domain content
 // lives in the domain's own repository; this registry only references it.
 const ecosystem = await readJson("../site/ecosystem.json");
