@@ -69,10 +69,12 @@ assert.equal(ecosystem.schemaVersion, "1.0.0");
 assert.equal(ecosystem.entrypoint, "https://agents.nicolasjouanno.com/llms.txt");
 assert.ok(Array.isArray(ecosystem.domains) && ecosystem.domains.length > 0);
 const domainIds = new Set();
+const domainsById = new Map();
 for (const domain of ecosystem.domains) {
   assert.match(domain.id, /^[a-z0-9][a-z0-9-]*$/);
   assert.ok(!domainIds.has(domain.id), `Duplicate domain id: ${domain.id}`);
   domainIds.add(domain.id);
+  domainsById.set(domain.id, domain);
   assert.ok(["live", "experimental", "in-preparation"].includes(domain.status), `Unknown domain status: ${domain.status}`);
   assert.equal(typeof domain.description, "string");
   assert.ok(domain.description.length > 0);
@@ -107,11 +109,66 @@ for (const domain of ecosystem.domains) {
     assert.equal(links.length, 0, `In-preparation domain must not publish links yet: ${domain.id}`);
   }
 }
+// Compositions follow the same status semantics as domains: a live
+// composition only assembles live domains and publishes entrypoints,
+// resources and skills at canonical URLs of those domains; an experimental
+// composition publishes the same but may assemble an experimental domain; a
+// composition in preparation publishes no links yet. The registry only
+// references the owning domains' canonical URLs, it hosts no copy.
+const compositionIds = new Set();
 for (const composition of ecosystem.compositions ?? []) {
   assert.match(composition.id, /^[a-z0-9][a-z0-9-]*$/);
-  assert.ok(["live", "experimental", "in-preparation"].includes(composition.status));
+  assert.ok(!compositionIds.has(composition.id), `Duplicate composition id: ${composition.id}`);
+  compositionIds.add(composition.id);
+  assert.ok(["live", "experimental", "in-preparation"].includes(composition.status), `Unknown composition status: ${composition.status}`);
+  assert.equal(typeof composition.name, "string");
+  assert.ok(composition.name.length > 0);
+  assert.equal(typeof composition.description, "string");
+  assert.ok(composition.description.length > 0);
+  assert.ok(Array.isArray(composition.domains) && composition.domains.length > 0, `Composition without domain: ${composition.id}`);
+  assert.equal(new Set(composition.domains).size, composition.domains.length, `Composition ${composition.id} lists a domain twice`);
   for (const domainId of composition.domains) {
     assert.ok(domainIds.has(domainId), `Composition ${composition.id} references unknown domain: ${domainId}`);
+  }
+  const entrypoints = composition.entrypoints ?? [];
+  const resources = composition.resources ?? [];
+  const skills = composition.skills ?? [];
+  assert.ok(Array.isArray(entrypoints) && Array.isArray(resources) && Array.isArray(skills), `Composition ${composition.id} links must be arrays`);
+  const linkIds = new Set();
+  for (const link of [...resources, ...skills]) {
+    assert.match(link.id, /^[a-z0-9][a-z0-9-]*$/);
+    assert.ok(!linkIds.has(link.id), `Duplicate link id in composition ${composition.id}: ${link.id}`);
+    linkIds.add(link.id);
+  }
+  const links = [
+    ...entrypoints.map((entry) => entry.url),
+    ...resources.map((entry) => entry.url),
+    ...skills.map((entry) => entry.url)
+  ];
+  for (const url of links) assert.ok(url.startsWith("https://"), `Non-https composition link: ${url}`);
+  const canonicalBases = composition.domains
+    .map((domainId) => domainsById.get(domainId).canonicalBase)
+    .filter((base) => typeof base === "string");
+  if (composition.status === "in-preparation") {
+    assert.equal(links.length, 0, `In-preparation composition must not publish links yet: ${composition.id}`);
+  } else {
+    assert.ok(entrypoints.length > 0, `Published composition without entrypoint: ${composition.id}`);
+    assert.ok(resources.length > 0, `Published composition without resources: ${composition.id}`);
+    assert.ok(skills.length > 0, `Published composition without skills: ${composition.id}`);
+    for (const url of links) {
+      assert.ok(
+        canonicalBases.some((base) => url.startsWith(base)),
+        `Composition ${composition.id} link outside its domains' canonical bases: ${url}`
+      );
+    }
+    for (const domainId of composition.domains) {
+      const domainStatus = domainsById.get(domainId).status;
+      if (composition.status === "live") {
+        assert.equal(domainStatus, "live", `Live composition ${composition.id} assembles a non-live domain: ${domainId}`);
+      } else {
+        assert.notEqual(domainStatus, "in-preparation", `Experimental composition ${composition.id} assembles a domain in preparation: ${domainId}`);
+      }
+    }
   }
 }
 const llms = await readFile(new URL("../site/llms.txt", import.meta.url), "utf8");
@@ -120,6 +177,16 @@ for (const domain of ecosystem.domains.filter((entry) => entry.status !== "in-pr
   for (const entrypoint of domain.entrypoints) {
     assert.ok(llms.includes(entrypoint.url), `llms.txt does not link live entrypoint: ${entrypoint.url}`);
     assert.ok(llmsEn.includes(entrypoint.url), `en/llms.txt does not link live entrypoint: ${entrypoint.url}`);
+  }
+}
+for (const composition of ecosystem.compositions ?? []) {
+  assert.ok(llms.includes("`" + composition.id + "`"), `llms.txt does not declare composition: ${composition.id}`);
+  assert.ok(llmsEn.includes("`" + composition.id + "`"), `en/llms.txt does not declare composition: ${composition.id}`);
+  if (composition.status !== "in-preparation") {
+    for (const entrypoint of composition.entrypoints ?? []) {
+      assert.ok(llms.includes(entrypoint.url), `llms.txt does not link composition entrypoint: ${entrypoint.url}`);
+      assert.ok(llmsEn.includes(entrypoint.url), `en/llms.txt does not link composition entrypoint: ${entrypoint.url}`);
+    }
   }
 }
 
@@ -133,4 +200,4 @@ for (const path of [
   await readJson(path);
 }
 
-console.log(`Validated ${registry.agents.length} agent definitions and ${ecosystem.domains.length} ecosystem domains.`);
+console.log(`Validated ${registry.agents.length} agent definitions, ${ecosystem.domains.length} ecosystem domains and ${(ecosystem.compositions ?? []).length} compositions.`);

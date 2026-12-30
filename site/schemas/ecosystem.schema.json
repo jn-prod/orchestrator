@@ -28,19 +28,7 @@
           "description": { "type": "string" },
           "canonicalBase": { "type": ["string", "null"], "format": "uri" },
           "repository": { "type": ["string", "null"], "format": "uri" },
-          "entrypoints": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["rel", "url"],
-              "properties": {
-                "rel": { "type": "string" },
-                "lang": { "type": "string" },
-                "url": { "type": "string", "format": "uri" }
-              }
-            }
-          },
+          "entrypoints": { "$ref": "#/$defs/entrypoints" },
           "resources": { "$ref": "#/$defs/links" },
           "skills": { "$ref": "#/$defs/links" },
           "licenses": {
@@ -71,12 +59,28 @@
           "name": { "type": "string" },
           "status": { "enum": ["live", "experimental", "in-preparation"] },
           "description": { "type": "string" },
-          "domains": { "type": "array", "items": { "type": "string" } }
+          "domains": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+          "entrypoints": { "$ref": "#/$defs/entrypoints" },
+          "resources": { "$ref": "#/$defs/links" },
+          "skills": { "$ref": "#/$defs/links" }
         }
       }
     }
   },
   "$defs": {
+    "entrypoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rel", "url"],
+        "properties": {
+          "rel": { "type": "string" },
+          "lang": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
     "links": {
       "type": "array",
       "items": {

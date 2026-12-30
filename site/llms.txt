@@ -48,9 +48,21 @@ Découverte d'événements outdoor (randonnées VTT en premier) sur sources publ
 - Exemples réels : [réponse complète](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-vannes-fevrier-2027.json), [cas durs](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/evenements-cas-durs.json)
 - Source : [jn-prod/outdoor](https://github.com/jn-prod/outdoor). Licence du skill et du schéma à trancher.
 
-## Composition visée
+## Compositions
 
-« Objectif sportif » (en préparation) traversera les trois domaines : un sportif cœliaque déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. Aujourd'hui : nutrition vivant, événements expérimental, entraînement en préparation.
+### `gluten-check` (vivante)
+
+Vérifier si un produit vendu en France ou dans l'UE contient du gluten, d'après son étiquette (mentions, ingrédients, traces) et, en cas de doute, son code-barres. Composition du seul domaine nutrition, déclarée au manifeste avec ses points d'entrée, ressources et skills aux URL canoniques du domaine.
+
+- Procédure : skill [gluten-check](https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md), ou la section « Vérifier un produit » du [point d'entrée FR](https://gluten.nicolasjouanno.com/llms.txt) ([EN](https://gluten.nicolasjouanno.com/en/llms.txt)) pour un client qui ne lit qu'une URL.
+- Règles et fondement : [gluten-check.json](https://gluten.nicolasjouanno.com/gluten-check.json) (table de décision, chaque règle avec ses assertions), [world-model.json](https://gluten.nicolasjouanno.com/world-model.json) (assertions sourcées et datées), [evaluation.json](https://gluten.nicolasjouanno.com/evaluation.json) (cas dorés).
+- Skills associées : [gluten-reference](https://gluten.nicolasjouanno.com/skills/gluten-reference/SKILL.md) pour le fondement factuel, [gluten-trace-investigation](https://gluten.nicolasjouanno.com/skills/gluten-trace-investigation/SKILL.md) pour enquêter sur une mention de précaution, [gluten-trace-escalation](https://gluten.nicolasjouanno.com/skills/gluten-trace-escalation/SKILL.md) pour préparer un signalement factuel sans envoi automatique.
+
+Verdict prudent : contient / doute / probablement sans gluten, le plus prudent l'emporte ; règles et assertions citées, inconnues explicites. Pas de conseil médical, pas de garantie : « probablement sans gluten » est le meilleur verdict possible.
+
+### `objectif-sportif` (en préparation)
+
+« Objectif sportif » traversera les trois domaines : un sportif cœliaque déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. Aujourd'hui : nutrition vivant, événements expérimental, entraînement en préparation ; aucun point d'entrée de composition n'est déclaré pour l'instant, ne rien en déduire.
 
 ## Définitions d'agents
 
