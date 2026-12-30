@@ -66,7 +66,7 @@
       "id": "evenements-outdoor",
       "name": "Événements outdoor",
       "status": "in-preparation",
-      "description": "Découverte d'événements outdoor (randonnées VTT en premier) sur sources distribuées : résultats normalisés, sourcés, dédupliqués, inconnues explicites, sans promesse d'exhaustivité. Prototype testé hors saison (décembre 2026) ; skill et schéma d'événement vivent dans le repo du domaine, à créer, et seront référencés ici à l'état expérimental. Aucun point d'entrée public pour l'instant, ne rien en déduire.",
+      "description": "Découverte d'événements outdoor (randonnées VTT en premier) sur sources distribuées : résultats normalisés, sourcés, dédupliqués, inconnues explicites, sans promesse d'exhaustivité. Prototype testé hors saison (décembre 2026) ; skill et schéma d'événement vivent dans le repo du domaine et seront référencés ici à l'état expérimental dès son URL définitive connue. Aucun point d'entrée public pour l'instant, ne rien en déduire.",
       "canonicalBase": null,
       "repository": null,
       "entrypoints": [],
