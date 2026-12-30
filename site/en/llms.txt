@@ -36,15 +36,21 @@ Cite the id and URL of every assertion you use; never present a fact as current 
 
 ### Training (in preparation)
 
-Readiness reading and goal preparation. No public entry point yet: infer nothing, invent no procedure. Personal state will stay with the user.
+Readiness reading and goal preparation. Domain repository: [jn-prod/training](https://github.com/jn-prod/training), referenced with no declared entry point yet: infer nothing, invent no procedure. Personal state will stay with the user.
 
-### Outdoor events (in preparation)
+### Outdoor events (experimental)
 
-Outdoor event discovery over distributed sources, sourced results and explicit unknowns, no promise of completeness. No public entry point yet: infer nothing.
+Outdoor event discovery (MTB rides first) over distributed public sources, sourced results and explicit unknowns, no promise of completeness. Experimental: procedure precision tested off-season, in-season coverage to be proven in spring 2027. Never present a result as exhaustive or an uncertain event as confirmed. Content lives in the domain repository; this registry only references it. Domain documentation is in French.
+
+- [Domain entry point](https://raw.githubusercontent.com/jn-prod/outdoor/main/llms.txt) — procedure and hard rules
+- Skill: [vtt-discovery](https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md)
+- [Event schema v0.1.0](https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json): output format, per-field provenance, contradictions, unknowns
+- Real examples: [full response](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-vannes-fevrier-2027.json), [hard cases](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/evenements-cas-durs.json)
+- Source: [jn-prod/outdoor](https://github.com/jn-prod/outdoor). Skill and schema license still to be decided.
 
 ## Intended composition
 
-"Objectif sportif" (in preparation) will cross all three domains: a coeliac athlete declares a goal, finds the events that prepare it, reads their readiness, and prepares nutrition for each trip. Today, only the nutrition domain is queryable.
+"Objectif sportif" (in preparation) will cross all three domains: a coeliac athlete declares a goal, finds the events that prepare it, reads their readiness, and prepares nutrition for each trip. Today: nutrition live, events experimental, training in preparation.
 
 ## Agent definitions
 

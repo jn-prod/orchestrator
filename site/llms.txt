@@ -36,15 +36,21 @@ Citez l'id et l'URL de chaque assertion utilisée ; ne présentez pas un fait co
 
 ### Entraînement (en préparation)
 
-Lecture de l'état de forme et préparation d'objectif. Aucun point d'entrée public pour l'instant : ne rien en déduire, ne pas inventer de procédure. L'état personnel restera chez l'utilisateur.
+Lecture de l'état de forme et préparation d'objectif. Repo du domaine : [jn-prod/training](https://github.com/jn-prod/training), référencé sans point d'entrée déclaré pour l'instant : ne rien en déduire, ne pas inventer de procédure. L'état personnel restera chez l'utilisateur.
 
-### Événements outdoor (en préparation)
+### Événements outdoor (expérimental)
 
-Découverte d'événements outdoor sur sources distribuées, résultats sourcés et inconnues explicites, sans promesse d'exhaustivité. Aucun point d'entrée public pour l'instant : ne rien en déduire.
+Découverte d'événements outdoor (randonnées VTT en premier) sur sources publiques distribuées, résultats sourcés et inconnues explicites, sans promesse d'exhaustivité. Expérimental : précision de la procédure testée hors saison, couverture en saison à prouver au printemps 2027. Ne présentez jamais un résultat comme exhaustif ni un événement incertain comme confirmé. Le contenu vit dans le repo du domaine ; ce registre ne fait que le référencer.
+
+- [Point d'entrée du domaine](https://raw.githubusercontent.com/jn-prod/outdoor/main/llms.txt) — procédure et règles dures
+- Skill : [vtt-discovery](https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md)
+- [Schéma d'événement v0.1.0](https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json) : format de restitution, provenance par champ, contradictions, inconnues
+- Exemples réels : [réponse complète](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-vannes-fevrier-2027.json), [cas durs](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/evenements-cas-durs.json)
+- Source : [jn-prod/outdoor](https://github.com/jn-prod/outdoor). Licence du skill et du schéma à trancher.
 
 ## Composition visée
 
-« Objectif sportif » (en préparation) traversera les trois domaines : un sportif cœliaque déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. Aujourd'hui, seul le domaine nutrition est interrogeable.
+« Objectif sportif » (en préparation) traversera les trois domaines : un sportif cœliaque déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. Aujourd'hui : nutrition vivant, événements expérimental, entraînement en préparation.
 
 ## Définitions d'agents
 
