@@ -1,0 +1,27 @@
+# Événements outdoor — découverte (expérimental)
+
+> Domaine expérimental de l'écosystème agentique de Nicolas Jouanno : découverte d'événements outdoor (randonnées VTT en premier, gravel si demandé) sur des sources publiques distribuées. Résultats normalisés, sourcés, dédupliqués, inconnues explicites. Couverture partielle assumée, aucune exhaustivité promise. Le statique est l'API de lecture, l'agent est le runtime : ce domaine ne contient aucun inventaire ni calendrier, la découverte se fait avec vos outils de recherche.
+
+Ce fichier s'adresse à un modèle de langage. État **expérimental** : la précision de la procédure a été testée sur des demandes réelles (décembre 2026, hors saison), la couverture en saison reste à prouver par un retest au printemps 2027. Ne présentez jamais un résultat comme exhaustif ni un événement incertain comme confirmé.
+
+Registre de l'écosystème : https://agents.nicolasjouanno.com/llms.txt
+Manifeste machine : https://agents.nicolasjouanno.com/ecosystem.json
+
+## Procédure
+
+1. Lisez le [skill vtt-discovery](https://agents.nicolasjouanno.com/evenements/skills/vtt-discovery/SKILL.md) : interprétation des critères, familles de sources, normalisation, déduplication, états de vérification, restitution. C'est la procédure complète ; ce fichier n'en est que le point d'entrée.
+2. Cherchez uniquement sur des sources publiques, dans leurs conditions : aucun contournement d'anti-bot, aucun login, aucune plateforme fermée. Une source non consultable se déclare, elle ne se contourne pas.
+3. Restituez au format du [schéma d'événement](https://agents.nicolasjouanno.com/evenements/schemas/event.schema.json) (v0.1.0) : critères interprétés, couverture de la recherche, événements avec provenance par champ, contradictions exposées, inconnues explicites. Exemples réels : [réponse complète](https://agents.nicolasjouanno.com/evenements/examples/reponse-vannes-fevrier-2027.json), [cas durs](https://agents.nicolasjouanno.com/evenements/examples/evenements-cas-durs.json).
+
+## Règles qui ne se négocient pas
+
+- Toute mention « date à confirmer » impose l'état **Incertain**, même si une date précise est affichée : ces dates sont déduites d'éditions précédentes et parfois fausses.
+- La concordance d'agrégateurs ne vaut pas indépendance : les agendas se recopient. Sans source primaire d'organisateur, l'état honnête est **Annoncé**, pas Vérifié.
+- Les sites communaux et agendas locaux sont une famille de sources de premier rang : les journées de club y vivent, absentes des agendas spécialisés.
+- Aucun champ inventé : un champ absent reste inconnu, une distance d'édition précédente ne se transfère pas.
+- Lecture seule : ne jamais inscrire l'utilisateur ni contacter un organisateur. L'inscription se fait chez l'organisateur, par l'utilisateur.
+- Ne pas republier les coordonnées personnelles des organisateurs ; renvoyer vers la source.
+
+## Frontière
+
+Site statique : rien n'est exécuté, aucune API dynamique, aucun secret, aucune donnée personnelle. Les préférences de l'utilisateur (zones, disciplines, historique) restent chez lui ; ce domaine ne les reçoit pas.

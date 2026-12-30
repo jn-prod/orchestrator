@@ -57,9 +57,12 @@ for (const entry of registry.agents) {
 }
 
 
-// Ecosystem manifest: three domains, one live today. A domain declared
-// in-preparation must not publish entrypoints, resources or skills yet;
-// a live domain must publish all three at canonical https URLs.
+// Ecosystem manifest: three domains. A domain declared in-preparation must
+// not publish entrypoints, resources or skills yet; a live domain must
+// publish all three at canonical https URLs with a license; an experimental
+// domain publishes entrypoints, resources and skills under its canonical
+// base (a path under the registry until it earns a subdomain), but its
+// license may still be undecided and its coverage unproven.
 const ecosystem = await readJson("../site/ecosystem.json");
 assert.equal(ecosystem.schemaVersion, "1.0.0");
 assert.equal(ecosystem.entrypoint, "https://agents.nicolasjouanno.com/llms.txt");
@@ -69,7 +72,7 @@ for (const domain of ecosystem.domains) {
   assert.match(domain.id, /^[a-z0-9][a-z0-9-]*$/);
   assert.ok(!domainIds.has(domain.id), `Duplicate domain id: ${domain.id}`);
   domainIds.add(domain.id);
-  assert.ok(["live", "in-preparation"].includes(domain.status), `Unknown domain status: ${domain.status}`);
+  assert.ok(["live", "experimental", "in-preparation"].includes(domain.status), `Unknown domain status: ${domain.status}`);
   assert.equal(typeof domain.description, "string");
   assert.ok(domain.description.length > 0);
   assert.equal(typeof domain.provenance, "string");
@@ -89,6 +92,14 @@ for (const domain of ecosystem.domains) {
     for (const url of links) {
       assert.ok(url.startsWith(domain.canonicalBase), `Live domain link outside canonical base: ${url}`);
     }
+  } else if (domain.status === "experimental") {
+    assert.ok(domain.canonicalBase?.startsWith("https://agents.nicolasjouanno.com/"), `Experimental domain must live under the registry: ${domain.id}`);
+    assert.ok(domain.entrypoints.length > 0, `Experimental domain without entrypoint: ${domain.id}`);
+    assert.ok(domain.resources.length > 0, `Experimental domain without resources: ${domain.id}`);
+    assert.ok(domain.skills.length > 0, `Experimental domain without skills: ${domain.id}`);
+    for (const url of links) {
+      assert.ok(url.startsWith(domain.canonicalBase), `Experimental domain link outside canonical base: ${url}`);
+    }
   } else {
     assert.equal(domain.canonicalBase, null, `In-preparation domain must not claim a canonical base: ${domain.id}`);
     assert.equal(links.length, 0, `In-preparation domain must not publish links yet: ${domain.id}`);
@@ -96,14 +107,14 @@ for (const domain of ecosystem.domains) {
 }
 for (const composition of ecosystem.compositions ?? []) {
   assert.match(composition.id, /^[a-z0-9][a-z0-9-]*$/);
-  assert.ok(["live", "in-preparation"].includes(composition.status));
+  assert.ok(["live", "experimental", "in-preparation"].includes(composition.status));
   for (const domainId of composition.domains) {
     assert.ok(domainIds.has(domainId), `Composition ${composition.id} references unknown domain: ${domainId}`);
   }
 }
 const llms = await readFile(new URL("../site/llms.txt", import.meta.url), "utf8");
 const llmsEn = await readFile(new URL("../site/en/llms.txt", import.meta.url), "utf8");
-for (const domain of ecosystem.domains.filter((entry) => entry.status === "live")) {
+for (const domain of ecosystem.domains.filter((entry) => entry.status !== "in-preparation")) {
   for (const entrypoint of domain.entrypoints) {
     assert.ok(llms.includes(entrypoint.url), `llms.txt does not link live entrypoint: ${entrypoint.url}`);
     assert.ok(llmsEn.includes(entrypoint.url), `en/llms.txt does not link live entrypoint: ${entrypoint.url}`);
@@ -115,7 +126,10 @@ for (const path of [
   "../site/schemas/agent.schema.json",
   "../site/schemas/registry.schema.json",
   "../site/schemas/ecosystem.schema.json",
-  "../site/ecosystem.json"
+  "../site/ecosystem.json",
+  "../site/evenements/schemas/event.schema.json",
+  "../site/evenements/examples/reponse-vannes-fevrier-2027.json",
+  "../site/evenements/examples/evenements-cas-durs.json"
 ]) {
   await readJson(path);
 }

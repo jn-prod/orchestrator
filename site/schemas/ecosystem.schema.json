@@ -24,7 +24,7 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
           "name": { "type": "string" },
-          "status": { "enum": ["live", "in-preparation"] },
+          "status": { "enum": ["live", "experimental", "in-preparation"] },
           "description": { "type": "string" },
           "canonicalBase": { "type": ["string", "null"], "format": "uri" },
           "repository": { "type": ["string", "null"], "format": "uri" },
@@ -69,7 +69,7 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
           "name": { "type": "string" },
-          "status": { "enum": ["live", "in-preparation"] },
+          "status": { "enum": ["live", "experimental", "in-preparation"] },
           "description": { "type": "string" },
           "domains": { "type": "array", "items": { "type": "string" } }
         }

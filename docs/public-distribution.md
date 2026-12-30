@@ -11,7 +11,10 @@ GitHub Pages distributes documents; it does not run the Orchestrator runtime. Th
 - `/`: human-readable entry point.
 - `/llms.txt`: ecosystem instructions for LLM clients (French, primary).
 - `/en/llms.txt`: ecosystem instructions for LLM clients (English).
-- `/ecosystem.json`: versioned ecosystem manifest — the three domains (nutrition, training, outdoor events), their statuses, canonical URLs, skills and licenses. The registry indexes; it owns no domain content. A domain declared `in-preparation` publishes no entrypoint yet.
+- `/ecosystem.json`: versioned ecosystem manifest — the three domains (nutrition, training, outdoor events), their statuses, canonical URLs, skills and licenses. The registry indexes; it owns no domain content. A domain declared `in-preparation` publishes no entrypoint yet. A domain declared `experimental` publishes its entrypoint, skill and schema under a registry path until it earns a subdomain; its coverage is not yet proven and its license may still be undecided.
+- `/evenements/llms.txt`: outdoor-events domain entry point (experimental, French).
+- `/evenements/skills/vtt-discovery/SKILL.md`: event-discovery skill.
+- `/evenements/schemas/event.schema.json`: discovery-response contract (v0.1.0), with real examples under `/evenements/examples/`.
 - `/agents.json`: versioned agent registry.
 - `/.well-known/agent.json`: discovery metadata.
 - `/agents/{id}.json`: declarative agent definition.
@@ -54,5 +57,6 @@ Code execution requires a runtime supplied by the client, such as a local proces
 - Orchestrator owns the registry, schemas, definitions and orchestration contracts.
 - Gluten owns its domain knowledge and domain-specific skills.
 - Capacities owns reusable, domain-agnostic capabilities that can be applied across functional domains and application contexts.
+- The outdoor-events domain has no owning repository yet: its experimental skill and event schema are hosted by the registry under `/evenements/` until the domain earns its own repository or subdomain. This is the one deliberate exception to the rule below, and it holds no event inventory.
 
 The registry links to these repositories; it does not vendor or duplicate their contents.

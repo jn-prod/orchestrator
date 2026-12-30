@@ -65,15 +65,23 @@
     {
       "id": "evenements-outdoor",
       "name": "Événements outdoor",
-      "status": "in-preparation",
-      "description": "Découverte d'événements outdoor (randonnées VTT en premier) sur sources distribuées : résultats normalisés, sourcés, dédupliqués, inconnues explicites, sans promesse d'exhaustivité. En préparation : aucun point d'entrée public pour l'instant, ne rien en déduire.",
-      "canonicalBase": null,
-      "repository": null,
-      "entrypoints": [],
-      "resources": [],
-      "skills": [],
+      "status": "experimental",
+      "description": "Découverte d'événements outdoor (randonnées VTT en premier) sur sources distribuées : résultats normalisés, sourcés, dédupliqués, inconnues explicites, sans promesse d'exhaustivité. Expérimental : précision de la procédure testée sur demandes réelles hors saison (décembre 2026), couverture en saison à prouver par un retest au printemps 2027 avant tout passage à vivant.",
+      "canonicalBase": "https://agents.nicolasjouanno.com/evenements",
+      "repository": "https://github.com/jn-prod/orchestrator",
+      "entrypoints": [
+        { "rel": "llms", "lang": "fr", "url": "https://agents.nicolasjouanno.com/evenements/llms.txt" }
+      ],
+      "resources": [
+        { "id": "event-schema", "url": "https://agents.nicolasjouanno.com/evenements/schemas/event.schema.json", "description": "Schéma v0.1.0 d'une réponse de découverte : critères, couverture, événements avec provenance par champ, contradictions et inconnues." },
+        { "id": "example-response", "url": "https://agents.nicolasjouanno.com/evenements/examples/reponse-vannes-fevrier-2027.json", "description": "Exemple réel de réponse complète (report, date contradictoire, annonce simple)." },
+        { "id": "example-hard-cases", "url": "https://agents.nicolasjouanno.com/evenements/examples/evenements-cas-durs.json", "description": "Cas durs réels : date déduite, rayon limite, source communale seule, prix contradictoire." }
+      ],
+      "skills": [
+        { "id": "vtt-discovery", "url": "https://agents.nicolasjouanno.com/evenements/skills/vtt-discovery/SKILL.md", "description": "Trouver des randonnées VTT publiées sur des sources publiques distribuées, selon date, lieu, rayon, distances et discipline." }
+      ],
       "licenses": [],
-      "provenance": "Chaque événement publié portera son URL source et sa date de consultation ; « source non consultable » est un état normal."
+      "provenance": "Chaque événement porte ses URL sources, leur type, si elles sont primaires, la date de consultation et les champs étayés ; « source non consultable » est un état normal. Licence du schéma et du skill à trancher."
     }
   ],
   "compositions": [
@@ -81,7 +89,7 @@
       "id": "objectif-sportif",
       "name": "Objectif sportif",
       "status": "in-preparation",
-      "description": "Composition traversant les trois domaines : un sportif cœliaque déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. En préparation ; seul le domaine nutrition est interrogeable aujourd'hui.",
+      "description": "Composition traversant les trois domaines : un sportif cœliaque déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. En préparation ; nutrition vivant, événements expérimental, entraînement en préparation.",
       "domains": ["nutrition", "entrainement", "evenements-outdoor"]
     }
   ]
