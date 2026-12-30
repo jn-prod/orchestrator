@@ -10,5 +10,7 @@
     "provider": "GitHub Pages",
     "dynamicExecution": false,
     "hostedMcp": false
-  }
+  },
+  "ecosystem": "https://agents.nicolasjouanno.com/ecosystem.json",
+  "instructionsEn": "https://agents.nicolasjouanno.com/en/llms.txt"
 }

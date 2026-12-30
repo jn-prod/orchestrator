@@ -1,0 +1,88 @@
+{
+  "$schema": "https://agents.nicolasjouanno.com/schemas/ecosystem.schema.json",
+  "schemaVersion": "1.0.0",
+  "name": "Écosystème agentique — Nicolas Jouanno",
+  "description": "Registre statique de trois domaines interrogeables par un agent : nutrition sans gluten, entraînement, recherche d'événements outdoor. Le registre indexe, il ne possède aucun contenu de domaine. Le statique est l'API de lecture, l'agent est le runtime, l'état personnel ne quitte jamais l'utilisateur.",
+  "entrypoint": "https://agents.nicolasjouanno.com/llms.txt",
+  "entrypointEn": "https://agents.nicolasjouanno.com/en/llms.txt",
+  "agentRegistry": "https://agents.nicolasjouanno.com/agents.json",
+  "principles": [
+    "Provenance : chaque fait porte sa source, sa date et son statut de vérification ; pas de score de confiance opaque.",
+    "Inconnues explicites : un champ absent reste absent, un défaut n'est jamais présenté comme une mesure.",
+    "Fraîcheur comme donnée : ne pas présenter un fait comme actuel après sa date de revue sans relire sa source.",
+    "Aucune lecture publique ne dépend d'un service ; aucune donnée personnelle ne transite par ce registre.",
+    "Lecture, publication et envoi sont des effets de bord distincts ; toute écriture exige l'approbation explicite de l'utilisateur.",
+    "Pas de conseil médical, pas de garantie : les domaines disent ce que leurs sources disent."
+  ],
+  "domains": [
+    {
+      "id": "nutrition",
+      "name": "Nutrition — sans gluten",
+      "status": "live",
+      "description": "Contexte de référence ouvert sur le sans-gluten en France et dans l'UE : assertions atomiques sourcées et datées, observatoire mensuel des prix et allergènes, procédures de vérification de produit et d'évaluation de restaurant. Pas un conseil médical.",
+      "canonicalBase": "https://gluten.nicolasjouanno.com",
+      "repository": "https://github.com/jn-prod/gluten",
+      "entrypoints": [
+        { "rel": "llms", "lang": "fr", "url": "https://gluten.nicolasjouanno.com/llms.txt" },
+        { "rel": "llms", "lang": "en", "url": "https://gluten.nicolasjouanno.com/en/llms.txt" }
+      ],
+      "resources": [
+        { "id": "world-model", "url": "https://gluten.nicolasjouanno.com/world-model.json", "description": "Toutes les assertions, sources résolues (titre, URL, localisation, citation exacte)." },
+        { "id": "assertion-schema", "url": "https://gluten.nicolasjouanno.com/assertion.schema.json", "description": "JSON Schema des assertions." },
+        { "id": "gluten-check-rules", "url": "https://gluten.nicolasjouanno.com/gluten-check.json", "description": "Table de décision complète de vérification de produit, chaque règle avec ses assertions." },
+        { "id": "resto-check-rules", "url": "https://gluten.nicolasjouanno.com/resto-check.json", "description": "Organismes de certification par pays, signaux de carte et d'avis, questions à poser." },
+        { "id": "evaluation", "url": "https://gluten.nicolasjouanno.com/evaluation.json", "description": "Cas dorés pour évaluer un agent qui lit ce contexte." },
+        { "id": "assertions-feed", "url": "https://gluten.nicolasjouanno.com/assertions.xml", "description": "Flux RSS des ajouts et revérifications d'assertions." }
+      ],
+      "skills": [
+        { "id": "gluten-reference", "url": "https://gluten.nicolasjouanno.com/skills/gluten-reference/SKILL.md", "description": "Répondre à une question factuelle ou chiffrée en citant le contexte." },
+        { "id": "gluten-check", "url": "https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md", "description": "Vérifier si un produit est sans gluten d'après son étiquette." },
+        { "id": "resto-check", "url": "https://gluten.nicolasjouanno.com/skills/resto-check/SKILL.md", "description": "Évaluer si un restaurant convient à une personne cœliaque." },
+        { "id": "resto-dishes-check", "url": "https://gluten.nicolasjouanno.com/skills/resto-dishes-check/SKILL.md", "description": "Analyser la carte et les plats ; appelé obligatoirement par resto-check." },
+        { "id": "gluten-trace-investigation", "url": "https://gluten.nicolasjouanno.com/skills/gluten-trace-investigation/SKILL.md", "description": "Enquêter sur une mention de précaution liée au gluten." },
+        { "id": "gluten-trace-escalation", "url": "https://gluten.nicolasjouanno.com/skills/gluten-trace-escalation/SKILL.md", "description": "Préparer un signalement factuel, sans envoi automatique." }
+      ],
+      "licenses": [
+        { "scope": "données et contenus", "license": "CC BY 4.0", "attribution": "Gluten — Nicolas Jouanno" },
+        { "scope": "code", "license": "MIT" },
+        { "scope": "relevés de l'observatoire (dérivés Open Food Facts / Open Prices)", "license": "ODbL" }
+      ],
+      "provenance": "Assertions sourcées avec citation exacte et dates de vérification/revue ; observatoire avec période, échantillon et méthode embarqués."
+    },
+    {
+      "id": "entrainement",
+      "name": "Entraînement",
+      "status": "in-preparation",
+      "description": "Lecture de l'état de forme et préparation d'objectif, règles déterministes croisant charge objective et ressenti. En préparation : aucun point d'entrée public pour l'instant, ne rien en déduire. L'état personnel (journal, objectifs, consentement) reste chez l'utilisateur.",
+      "canonicalBase": null,
+      "repository": null,
+      "entrypoints": [],
+      "resources": [],
+      "skills": [],
+      "licenses": [],
+      "provenance": "À publier avec le domaine ; aucune donnée personnelle ne sera hébergée par le registre."
+    },
+    {
+      "id": "evenements-outdoor",
+      "name": "Événements outdoor",
+      "status": "in-preparation",
+      "description": "Découverte d'événements outdoor (randonnées VTT en premier) sur sources distribuées : résultats normalisés, sourcés, dédupliqués, inconnues explicites, sans promesse d'exhaustivité. En préparation : aucun point d'entrée public pour l'instant, ne rien en déduire.",
+      "canonicalBase": null,
+      "repository": null,
+      "entrypoints": [],
+      "resources": [],
+      "skills": [],
+      "licenses": [],
+      "provenance": "Chaque événement publié portera son URL source et sa date de consultation ; « source non consultable » est un état normal."
+    }
+  ],
+  "compositions": [
+    {
+      "id": "objectif-sportif",
+      "name": "Objectif sportif",
+      "status": "in-preparation",
+      "description": "Composition traversant les trois domaines : un sportif cœliaque déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. En préparation ; seul le domaine nutrition est interrogeable aujourd'hui.",
+      "domains": ["nutrition", "entrainement", "evenements-outdoor"]
+    }
+  ]
+}

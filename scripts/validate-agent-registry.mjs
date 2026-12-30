@@ -56,12 +56,68 @@ for (const entry of registry.agents) {
   assert.equal(agent.policy.permissions["runtime.execute"] ?? "deny", "require-approval");
 }
 
+
+// Ecosystem manifest: three domains, one live today. A domain declared
+// in-preparation must not publish entrypoints, resources or skills yet;
+// a live domain must publish all three at canonical https URLs.
+const ecosystem = await readJson("../site/ecosystem.json");
+assert.equal(ecosystem.schemaVersion, "1.0.0");
+assert.equal(ecosystem.entrypoint, "https://agents.nicolasjouanno.com/llms.txt");
+assert.ok(Array.isArray(ecosystem.domains) && ecosystem.domains.length > 0);
+const domainIds = new Set();
+for (const domain of ecosystem.domains) {
+  assert.match(domain.id, /^[a-z0-9][a-z0-9-]*$/);
+  assert.ok(!domainIds.has(domain.id), `Duplicate domain id: ${domain.id}`);
+  domainIds.add(domain.id);
+  assert.ok(["live", "in-preparation"].includes(domain.status), `Unknown domain status: ${domain.status}`);
+  assert.equal(typeof domain.description, "string");
+  assert.ok(domain.description.length > 0);
+  assert.equal(typeof domain.provenance, "string");
+  assert.ok(domain.provenance.length > 0);
+  const links = [
+    ...domain.entrypoints.map((entry) => entry.url),
+    ...domain.resources.map((entry) => entry.url),
+    ...domain.skills.map((entry) => entry.url)
+  ];
+  for (const url of links) assert.ok(url.startsWith("https://"), `Non-https domain link: ${url}`);
+  if (domain.status === "live") {
+    assert.ok(domain.canonicalBase?.startsWith("https://"), `Live domain without canonical base: ${domain.id}`);
+    assert.ok(domain.entrypoints.length > 0, `Live domain without entrypoint: ${domain.id}`);
+    assert.ok(domain.resources.length > 0, `Live domain without resources: ${domain.id}`);
+    assert.ok(domain.skills.length > 0, `Live domain without skills: ${domain.id}`);
+    assert.ok(domain.licenses.length > 0, `Live domain without license: ${domain.id}`);
+    for (const url of links) {
+      assert.ok(url.startsWith(domain.canonicalBase), `Live domain link outside canonical base: ${url}`);
+    }
+  } else {
+    assert.equal(domain.canonicalBase, null, `In-preparation domain must not claim a canonical base: ${domain.id}`);
+    assert.equal(links.length, 0, `In-preparation domain must not publish links yet: ${domain.id}`);
+  }
+}
+for (const composition of ecosystem.compositions ?? []) {
+  assert.match(composition.id, /^[a-z0-9][a-z0-9-]*$/);
+  assert.ok(["live", "in-preparation"].includes(composition.status));
+  for (const domainId of composition.domains) {
+    assert.ok(domainIds.has(domainId), `Composition ${composition.id} references unknown domain: ${domainId}`);
+  }
+}
+const llms = await readFile(new URL("../site/llms.txt", import.meta.url), "utf8");
+const llmsEn = await readFile(new URL("../site/en/llms.txt", import.meta.url), "utf8");
+for (const domain of ecosystem.domains.filter((entry) => entry.status === "live")) {
+  for (const entrypoint of domain.entrypoints) {
+    assert.ok(llms.includes(entrypoint.url), `llms.txt does not link live entrypoint: ${entrypoint.url}`);
+    assert.ok(llmsEn.includes(entrypoint.url), `en/llms.txt does not link live entrypoint: ${entrypoint.url}`);
+  }
+}
+
 for (const path of [
   "../site/.well-known/agent.json",
   "../site/schemas/agent.schema.json",
-  "../site/schemas/registry.schema.json"
+  "../site/schemas/registry.schema.json",
+  "../site/schemas/ecosystem.schema.json",
+  "../site/ecosystem.json"
 ]) {
   await readJson(path);
 }
 
-console.log(`Validated ${registry.agents.length} agent definitions.`);
+console.log(`Validated ${registry.agents.length} agent definitions and ${ecosystem.domains.length} ecosystem domains.`);
