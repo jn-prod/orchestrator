@@ -1,33 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Public, static discovery registry for Nicolas Jouanno's LLM agents.">
+    <meta name="description" content="Registre statique de l'écosystème agentique de Nicolas Jouanno : nutrition sans gluten, entraînement, événements outdoor.">
     <title>Agents · Nicolas Jouanno</title>
   </head>
   <body>
     <main>
-      <h1>Agents</h1>
-      <p>Public discovery and declarative definitions for agents composed from independently maintained repositories.</p>
-      <p>This site is static. It publishes metadata and instructions; it does not execute agents, proxy GitHub, store credentials, or provide a hosted MCP server.</p>
-      <h2>Machine-readable entry points</h2>
+      <h1>Écosystème agentique</h1>
+      <p>Registre statique de trois domaines interrogeables par un agent. Le registre indexe, il ne possède aucun contenu de domaine. Le statique est l'API de lecture, l'agent est le runtime, l'état personnel ne quitte jamais l'utilisateur.</p>
+      <p>Ce site est statique : il n'exécute rien, n'expose aucune API dynamique ni serveur MCP hébergé, ne détient aucun secret et ne stocke aucune donnée personnelle. Pas de conseil médical, pas de garantie.</p>
+      <h2>Domaines</h2>
       <ul>
-        <li><a href="/llms.txt">LLM instructions</a></li>
-        <li><a href="/agents.json">Agent registry</a></li>
-        <li><a href="/.well-known/agent.json">Agent discovery metadata</a></li>
-        <li><a href="/schemas/agent.schema.json">Agent definition schema</a></li>
+        <li><strong>Nutrition — sans gluten</strong> (vivant, canonique) : <a href="https://gluten.nicolasjouanno.com/llms.txt">point d'entrée pour les IA</a>, <a href="https://gluten.nicolasjouanno.com/world-model.json">assertions sourcées</a>, <a href="https://github.com/jn-prod/gluten">source</a>.</li>
+        <li><strong>Entraînement</strong> (en préparation) : lecture de l'état de forme et préparation d'objectif.</li>
+        <li><strong>Événements outdoor</strong> (en préparation) : découverte d'événements sur sources distribuées, sans promesse d'exhaustivité.</li>
       </ul>
-      <h2>Available agents</h2>
+      <h2>Points d'entrée machine</h2>
       <ul>
-        <li><a href="/agents/general.json">General</a> — composes available domain contexts and reusable capabilities.</li>
-        <li><a href="/agents/gluten.json">Gluten</a> — uses the Gluten functional domain context and its domain-specific knowledge and skills.</li>
-        <li><a href="/agents/frontend.json">Frontend</a> — applies reusable Capacities capabilities to frontend engineering work.</li>
+        <li><a href="/llms.txt">Instructions pour les IA (FR)</a> · <a href="/en/llms.txt">EN</a></li>
+        <li><a href="/ecosystem.json">Manifeste de l'écosystème</a></li>
+        <li><a href="/agents.json">Registre des définitions d'agents</a></li>
+        <li><a href="/.well-known/agent.json">Métadonnées de découverte</a></li>
+        <li>Schémas : <a href="/schemas/ecosystem.schema.json">manifeste</a>, <a href="/schemas/agent.schema.json">agent</a>, <a href="/schemas/registry.schema.json">registre d'agents</a></li>
       </ul>
-      <p><a href="https://github.com/jn-prod/capacities">Capacities</a> is a domain-agnostic capability catalogue, not a frontend-specific domain.</p>
-      <h2>Execution model</h2>
-      <p>Clients provide their own model, tools, authentication, execution environment and approval UX. Public repository reads need no secret. GitHub writes require client-provided authentication and explicit permissions. Code execution requires a client-provided runtime.</p>
-      <p>Source: <a href="https://github.com/jn-prod/orchestrator">jn-prod/orchestrator</a>.</p>
+      <h2>Définitions d'agents</h2>
+      <ul>
+        <li><a href="/agents/general.json">General</a> — compose les contextes de domaine et les skills disponibles selon la demande.</li>
+        <li><a href="/agents/gluten.json">Gluten</a> — centré sur le domaine nutrition et ses skills.</li>
+        <li><a href="/agents/frontend.json">Frontend</a> — profil de composition appliquant les skills frontend de Capacities, hors des trois domaines.</li>
+      </ul>
+      <p>Les clients fournissent leur modèle, leurs outils, leur authentification et leurs approbations. Toute écriture exige l'approbation explicite de l'utilisateur.</p>
+      <p>Source : <a href="https://github.com/jn-prod/orchestrator">jn-prod/orchestrator</a>.</p>
     </main>
   </body>
 </html>

@@ -25,7 +25,7 @@ The runtime coordinates these ports. It does not own their data. A composition p
 
 ## Public agent registry
 
-The `site/` directory is the static public distribution for GitHub Pages. It publishes the agent registry, versioned declarative definitions, JSON Schemas, and LLM discovery instructions. The site does not host a runtime, dynamic API, MCP server or credentials. Client environments provide model access, authenticated GitHub tools, execution and approval enforcement. See [public distribution](docs/public-distribution.md).
+The `site/` directory is the static public distribution for GitHub Pages. It publishes the ecosystem manifest (three domains: gluten-free nutrition, training, outdoor events), the agent registry, versioned declarative definitions, JSON Schemas, and LLM discovery instructions. Only the nutrition domain is live today, canonical at `gluten.nicolasjouanno.com`; the registry points to it and owns no domain content. The site does not host a runtime, dynamic API, MCP server or credentials. Client environments provide model access, authenticated GitHub tools, execution and approval enforcement. See [public distribution](docs/public-distribution.md).
 
 The Pages workflow deploys `site/` after registry validation. Configure the repository's Pages source as **GitHub Actions** and point the `agents.nicolasjouanno.com` DNS record to GitHub Pages using GitHub's documented custom-domain setup.
 

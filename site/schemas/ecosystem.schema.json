@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agents.nicolasjouanno.com/schemas/ecosystem.schema.json",
+  "title": "Ecosystem Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "name", "description", "entrypoint", "domains"],
+  "properties": {
+    "$schema": { "type": "string", "format": "uri" },
+    "schemaVersion": { "const": "1.0.0" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "entrypoint": { "type": "string", "format": "uri" },
+    "entrypointEn": { "type": "string", "format": "uri" },
+    "agentRegistry": { "type": "string", "format": "uri" },
+    "principles": { "type": "array", "items": { "type": "string" } },
+    "domains": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "status", "description", "canonicalBase", "repository", "entrypoints", "resources", "skills", "licenses", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "name": { "type": "string" },
+          "status": { "enum": ["live", "in-preparation"] },
+          "description": { "type": "string" },
+          "canonicalBase": { "type": ["string", "null"], "format": "uri" },
+          "repository": { "type": ["string", "null"], "format": "uri" },
+          "entrypoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["rel", "url"],
+              "properties": {
+                "rel": { "type": "string" },
+                "lang": { "type": "string" },
+                "url": { "type": "string", "format": "uri" }
+              }
+            }
+          },
+          "resources": { "$ref": "#/$defs/links" },
+          "skills": { "$ref": "#/$defs/links" },
+          "licenses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["scope", "license"],
+              "properties": {
+                "scope": { "type": "string" },
+                "license": { "type": "string" },
+                "attribution": { "type": "string" }
+              }
+            }
+          },
+          "provenance": { "type": "string" }
+        }
+      }
+    },
+    "compositions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "status", "description", "domains"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "name": { "type": "string" },
+          "status": { "enum": ["live", "in-preparation"] },
+          "description": { "type": "string" },
+          "domains": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "url"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "url": { "type": "string", "format": "uri" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}
