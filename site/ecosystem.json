@@ -52,15 +52,26 @@
     {
       "id": "entrainement",
       "name": "Entraînement",
-      "status": "in-preparation",
-      "description": "Lecture de l'état de forme et préparation d'objectif, règles déterministes croisant charge objective et ressenti. En préparation : repo du domaine référencé, aucun point d'entrée public déclaré pour l'instant, ne rien en déduire. L'état personnel (journal, objectifs, consentement) reste chez l'utilisateur.",
-      "canonicalBase": null,
+      "status": "experimental",
+      "description": "Compétence de lecture d'entraînement : croiser la charge objective (TSS, CTL/ATL/TSB) avec la disponibilité subjective du journal, et lire le jour — vert, ambre, rouge, et pourquoi. Expérimental : contrat, schéma d'entrée et skill unique déclarés, distribution en skill seul, pas d'application ni de service. L'utilisateur déclare ses sources à son LLM, le LLM hôte connecte et présente un JSON normalisé ; le domaine ne fait que la compétence, sans état personnel. Lecture éducative, jamais prescription, jamais « coach ».",
+      "canonicalBase": "https://raw.githubusercontent.com/jn-prod/training/master",
       "repository": "https://github.com/jn-prod/training",
-      "entrypoints": [],
-      "resources": [],
-      "skills": [],
-      "licenses": [],
-      "provenance": "À publier avec le domaine ; aucune donnée personnelle ne sera hébergée par le registre."
+      "entrypoints": [
+        { "rel": "llms", "lang": "fr", "url": "https://raw.githubusercontent.com/jn-prod/training/master/llms.txt" }
+      ],
+      "resources": [
+        { "id": "training-input-schema", "url": "https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json", "description": "JSON Schema du JSON normalisé présenté par le LLM hôte : profil, activités, journal, objectifs." },
+        { "id": "training-input-example", "url": "https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.example.json", "description": "Exemple d'entrée conforme au schéma." },
+        { "id": "data-contract", "url": "https://raw.githubusercontent.com/jn-prod/training/master/contrat.md", "description": "Contrat de données : consommé/produit, marqueurs, score neutre, connexion par l'hôte, consentement, licences." }
+      ],
+      "skills": [
+        { "id": "training", "url": "https://raw.githubusercontent.com/jn-prod/training/master/skills/training/SKILL.md", "description": "Lecture du jour : procédure complète, contrat de données en § 0, règles de calcul et de croisement." }
+      ],
+      "licenses": [
+        { "scope": "contenus (skill, méthode, llms.txt, contrat, docs)", "license": "CC BY 4.0", "attribution": "Training — Nicolas Jouanno" },
+        { "scope": "code et schéma", "license": "MIT" }
+      ],
+      "provenance": "Chaque lecture porte la provenance des TSS utilisés (valeurs provider incompatibles signalées) et du score de disponibilité ; un jour de journal absent donne un score neutre déclaré (neutral-default), jamais présenté comme mesuré. Aucune donnée personnelle n'est hébergée par le domaine ni par le registre."
     },
     {
       "id": "evenements-outdoor",
@@ -74,14 +85,18 @@
       ],
       "resources": [
         { "id": "event-schema", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json", "description": "Schéma v0.1.0 d'une réponse de découverte : critères, couverture, événements avec provenance par champ, contradictions et inconnues." },
+        { "id": "event-fixtures-schema", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event-fixtures.schema.json", "description": "Validation d'événements isolés de test via les définitions du schéma d'événement." },
         { "id": "example-response", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-vannes-fevrier-2027.json", "description": "Exemple réel de réponse complète (report, date contradictoire, annonce simple)." },
         { "id": "example-hard-cases", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/evenements-cas-durs.json", "description": "Cas durs réels : date déduite, rayon limite, source communale seule, prix contradictoire." }
       ],
       "skills": [
         { "id": "vtt-discovery", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md", "description": "Trouver des randonnées VTT publiées sur des sources publiques distribuées, selon date, lieu, rayon, distances et discipline." }
       ],
-      "licenses": [],
-      "provenance": "Chaque événement porte ses URL sources, leur type, si elles sont primaires, la date de consultation et les champs étayés ; « source non consultable » est un état normal. Licence du schéma et du skill à trancher."
+      "licenses": [
+        { "scope": "contenus (skill, docs, llms.txt)", "license": "CC BY 4.0", "attribution": "outdoor, domaine événements — Nicolas Jouanno" },
+        { "scope": "schémas et exemples JSON", "license": "MIT" }
+      ],
+      "provenance": "Chaque événement porte ses URL sources, leur type, si elles sont primaires, la date de consultation et les champs étayés ; « source non consultable » est un état normal."
     }
   ],
   "compositions": [
@@ -110,9 +125,23 @@
     {
       "id": "objectif-sportif",
       "name": "Objectif sportif",
-      "status": "in-preparation",
-      "description": "Composition traversant les trois domaines : un sportif cœliaque déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. En préparation ; nutrition vivant, événements expérimental, entraînement en préparation.",
-      "domains": ["nutrition", "entrainement", "evenements-outdoor"]
+      "status": "experimental",
+      "description": "Composition traversant les trois domaines : un sportif cœliaque ou sans gluten déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. Expérimentale : nutrition vivant, entraînement et événements expérimentaux ; le skill chapeau est publié par le registre, les compétences restent dans leurs domaines, l'état personnel dans la mémoire externe déclarée par l'utilisateur à son LLM. Plan daté et sourcé, inconnues explicites, aucune inscription automatique, pas de conseil médical ni de prescription.",
+      "domains": ["nutrition", "entrainement", "evenements-outdoor"],
+      "entrypoints": [
+        { "rel": "skill", "lang": "fr", "url": "https://agents.nicolasjouanno.com/compositions/objectif-sportif/SKILL.md" }
+      ],
+      "resources": [
+        { "id": "world-model", "url": "https://gluten.nicolasjouanno.com/world-model.json", "description": "Assertions nutrition sourcées et datées, sources résolues." },
+        { "id": "training-input-schema", "url": "https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json", "description": "JSON Schema de l'entrée normalisée du domaine entraînement." },
+        { "id": "event-schema", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json", "description": "Schéma v0.1.0 d'une réponse de découverte d'événements, provenance par champ et inconnues." }
+      ],
+      "skills": [
+        { "id": "objectif-sportif", "url": "https://agents.nicolasjouanno.com/compositions/objectif-sportif/SKILL.md", "description": "Skill chapeau de la composition : procédure traversant les trois domaines, publié par le registre." },
+        { "id": "gluten-check", "url": "https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md", "description": "Vérifier si un produit est sans gluten d'après son étiquette." },
+        { "id": "training", "url": "https://raw.githubusercontent.com/jn-prod/training/master/skills/training/SKILL.md", "description": "Lecture du jour : charge objective croisée avec le journal, règle de croisement." },
+        { "id": "vtt-discovery", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md", "description": "Découverte d'événements outdoor sur sources publiques distribuées." }
+      ]
     }
   ]
 }
