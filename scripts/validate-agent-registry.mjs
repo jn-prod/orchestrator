@@ -61,8 +61,8 @@ for (const entry of registry.agents) {
 // not publish entrypoints, resources or skills yet; a live domain must
 // publish all three at canonical https URLs with a license; an experimental
 // domain publishes entrypoints, resources and skills under its canonical
-// base in its own repository, but its
-// license may still be undecided and its coverage unproven. Domain content
+// base in its own repository, with declared licenses, but its coverage may
+// still be unproven. Domain content
 // lives in the domain's own repository; this registry only references it.
 const ecosystem = await readJson("../site/ecosystem.json");
 assert.equal(ecosystem.schemaVersion, "1.0.0");
@@ -101,6 +101,7 @@ for (const domain of ecosystem.domains) {
     assert.ok(domain.entrypoints.length > 0, `Experimental domain without entrypoint: ${domain.id}`);
     assert.ok(domain.resources.length > 0, `Experimental domain without resources: ${domain.id}`);
     assert.ok(domain.skills.length > 0, `Experimental domain without skills: ${domain.id}`);
+    assert.ok(domain.licenses.length > 0, `Experimental domain without license: ${domain.id}`);
     for (const url of links) {
       assert.ok(url.startsWith(domain.canonicalBase), `Experimental domain link outside canonical base: ${url}`);
     }
@@ -114,7 +115,9 @@ for (const domain of ecosystem.domains) {
 // resources and skills at canonical URLs of those domains; an experimental
 // composition publishes the same but may assemble an experimental domain; a
 // composition in preparation publishes no links yet. The registry only
-// references the owning domains' canonical URLs, it hosts no copy.
+// references the owning domains' canonical URLs, it hosts no copy of domain
+// content; the one file it may host is the composition's own umbrella skill,
+// at /compositions/<id>/SKILL.md, and that file must exist in site/.
 const compositionIds = new Set();
 for (const composition of ecosystem.compositions ?? []) {
   assert.match(composition.id, /^[a-z0-9][a-z0-9-]*$/);
@@ -155,10 +158,22 @@ for (const composition of ecosystem.compositions ?? []) {
     assert.ok(entrypoints.length > 0, `Published composition without entrypoint: ${composition.id}`);
     assert.ok(resources.length > 0, `Published composition without resources: ${composition.id}`);
     assert.ok(skills.length > 0, `Published composition without skills: ${composition.id}`);
+    const umbrellaSkillUrl = `https://agents.nicolasjouanno.com/compositions/${composition.id}/SKILL.md`;
     for (const url of links) {
       assert.ok(
-        canonicalBases.some((base) => url.startsWith(base)),
+        url === umbrellaSkillUrl || canonicalBases.some((base) => url.startsWith(base)),
         `Composition ${composition.id} link outside its domains' canonical bases: ${url}`
+      );
+    }
+    if (links.includes(umbrellaSkillUrl)) {
+      const umbrellaSkill = await readFile(
+        new URL(`../site/compositions/${composition.id}/SKILL.md`, import.meta.url),
+        "utf8"
+      );
+      assert.ok(umbrellaSkill.length > 0, `Composition ${composition.id} umbrella skill is empty`);
+      assert.ok(
+        umbrellaSkill.includes(`name: ${composition.id}`),
+        `Composition ${composition.id} umbrella skill does not declare its name`
       );
     }
     for (const domainId of composition.domains) {
