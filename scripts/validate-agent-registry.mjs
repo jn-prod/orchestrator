@@ -62,7 +62,8 @@ for (const entry of registry.agents) {
 // publish all three at canonical https URLs with a license; an experimental
 // domain publishes entrypoints, resources and skills under its canonical
 // base (a path under the registry until it earns a subdomain), but its
-// license may still be undecided and its coverage unproven.
+// license may still be undecided and its coverage unproven. Domain content
+// lives in the domain's own repository; this registry only references it.
 const ecosystem = await readJson("../site/ecosystem.json");
 assert.equal(ecosystem.schemaVersion, "1.0.0");
 assert.equal(ecosystem.entrypoint, "https://agents.nicolasjouanno.com/llms.txt");
@@ -93,7 +94,8 @@ for (const domain of ecosystem.domains) {
       assert.ok(url.startsWith(domain.canonicalBase), `Live domain link outside canonical base: ${url}`);
     }
   } else if (domain.status === "experimental") {
-    assert.ok(domain.canonicalBase?.startsWith("https://agents.nicolasjouanno.com/"), `Experimental domain must live under the registry: ${domain.id}`);
+    assert.ok(domain.canonicalBase?.startsWith("https://"), `Experimental domain without canonical base: ${domain.id}`);
+    assert.ok(domain.repository?.startsWith("https://github.com/"), `Experimental domain without owning repository: ${domain.id}`);
     assert.ok(domain.entrypoints.length > 0, `Experimental domain without entrypoint: ${domain.id}`);
     assert.ok(domain.resources.length > 0, `Experimental domain without resources: ${domain.id}`);
     assert.ok(domain.skills.length > 0, `Experimental domain without skills: ${domain.id}`);
@@ -126,10 +128,7 @@ for (const path of [
   "../site/schemas/agent.schema.json",
   "../site/schemas/registry.schema.json",
   "../site/schemas/ecosystem.schema.json",
-  "../site/ecosystem.json",
-  "../site/evenements/schemas/event.schema.json",
-  "../site/evenements/examples/reponse-vannes-fevrier-2027.json",
-  "../site/evenements/examples/evenements-cas-durs.json"
+  "../site/ecosystem.json"
 ]) {
   await readJson(path);
 }
