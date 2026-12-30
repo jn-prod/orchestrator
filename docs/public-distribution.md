@@ -54,6 +54,6 @@ Code execution requires a runtime supplied by the client, such as a local proces
 - Orchestrator owns the registry, schemas, definitions and orchestration contracts.
 - Gluten owns its domain knowledge and domain-specific skills.
 - Capacities owns reusable, domain-agnostic capabilities that can be applied across functional domains and application contexts.
-- Each domain owns its content in its own repository. Until the outdoor-events domain repository is published under its definitive name and URL, the domain stays `in-preparation` in the manifest and the registry publishes none of its content; referencing waits for that URL.
+- Each domain owns its content in its own repository. The outdoor-events domain lives in `jn-prod/outdoor` (renamed from `www-vtt-bzh`, history kept) and is referenced as `experimental` at its raw repository URLs; the training domain lives in `jn-prod/training` (renamed from `feezify`) and is referenced by repository only, with no declared entry point yet.
 
 The registry links to these repositories; it does not vendor or duplicate their contents.
