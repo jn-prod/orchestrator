@@ -61,8 +61,9 @@ for (const entry of registry.agents) {
 // not publish entrypoints, resources or skills yet; a live domain must
 // publish all three at canonical https URLs with a license; an experimental
 // domain publishes entrypoints, resources and skills under its canonical
-// base in its own repository, with declared licenses, but its coverage may
-// still be unproven. Domain content
+// base, with declared licenses, but its coverage may still be unproven.
+// An experimental domain may still reference resources its Pages artifact
+// does not serve yet at raw URLs of its own repository. Domain content
 // lives in the domain's own repository; this registry only references it.
 const ecosystem = await readJson("../site/ecosystem.json");
 assert.equal(ecosystem.schemaVersion, "1.0.0");
@@ -102,8 +103,12 @@ for (const domain of ecosystem.domains) {
     assert.ok(domain.resources.length > 0, `Experimental domain without resources: ${domain.id}`);
     assert.ok(domain.skills.length > 0, `Experimental domain without skills: ${domain.id}`);
     assert.ok(domain.licenses.length > 0, `Experimental domain without license: ${domain.id}`);
+    const rawBase = domain.repository.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/";
     for (const url of links) {
-      assert.ok(url.startsWith(domain.canonicalBase), `Experimental domain link outside canonical base: ${url}`);
+      assert.ok(
+        url.startsWith(domain.canonicalBase) || url.startsWith(rawBase),
+        `Experimental domain link outside canonical base and repository: ${url}`
+      );
     }
   } else {
     assert.equal(domain.canonicalBase, null, `In-preparation domain must not claim a canonical base: ${domain.id}`);
@@ -149,9 +154,14 @@ for (const composition of ecosystem.compositions ?? []) {
     ...skills.map((entry) => entry.url)
   ];
   for (const url of links) assert.ok(url.startsWith("https://"), `Non-https composition link: ${url}`);
-  const canonicalBases = composition.domains
-    .map((domainId) => domainsById.get(domainId).canonicalBase)
-    .filter((base) => typeof base === "string");
+  const canonicalBases = composition.domains.flatMap((domainId) => {
+    const domain = domainsById.get(domainId);
+    const bases = [domain.canonicalBase];
+    if (domain.status === "experimental" && domain.repository) {
+      bases.push(domain.repository.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/");
+    }
+    return bases.filter((base) => typeof base === "string");
+  });
   if (composition.status === "in-preparation") {
     assert.equal(links.length, 0, `In-preparation composition must not publish links yet: ${composition.id}`);
   } else {
