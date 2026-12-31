@@ -53,13 +53,16 @@
       "id": "entrainement",
       "name": "Entraînement",
       "status": "experimental",
-      "description": "Compétence de lecture d'entraînement : croiser la charge objective (TSS, CTL/ATL/TSB) avec la disponibilité subjective du journal, et lire le jour — vert, ambre, rouge, et pourquoi. Expérimental : contrat, schéma d'entrée et skill unique déclarés, distribution en skill seul, pas d'application ni de service. L'utilisateur déclare ses sources à son LLM, le LLM hôte connecte et présente un JSON normalisé ; le domaine ne fait que la compétence, sans état personnel. Lecture éducative, jamais prescription, jamais « coach ».",
-      "canonicalBase": "https://raw.githubusercontent.com/jn-prod/training/master",
+      "description": "Compétence de lecture d'entraînement : croiser la charge objective (TSS, CTL/ATL/TSB) avec la disponibilité subjective du journal, et lire le jour — vert, ambre, rouge, et pourquoi. Expérimental : skill daily-read et moteur déterministe servi en statique public, exécuté dans le navigateur ou le runtime de l'hôte, pas d'application ni de service. L'utilisateur déclare ses sources à son LLM, le LLM hôte connecte et présente un JSON normalisé ; le domaine ne fait que la compétence, sans état personnel. Lecture éducative, jamais prescription, jamais « coach ».",
+      "canonicalBase": "https://training.nicolasjouanno.com",
       "repository": "https://github.com/jn-prod/training",
       "entrypoints": [
-        { "rel": "llms", "lang": "fr", "url": "https://raw.githubusercontent.com/jn-prod/training/master/llms.txt" }
+        { "rel": "llms", "lang": "fr", "url": "https://training.nicolasjouanno.com/llms.txt" }
       ],
       "resources": [
+        { "id": "engine", "url": "https://training.nicolasjouanno.com/dist/index.js", "description": "Moteur déterministe compilé, module ES statique public, point d'entrée calculateReading ; import direct navigateur/Deno, Node nécessite un téléchargement local." },
+        { "id": "playground", "url": "https://training.nicolasjouanno.com/playground/", "description": "Playground navigateur exécutant le même module, calcul local." },
+        { "id": "dataset", "url": "https://training.nicolasjouanno.com/examples/dataset.json", "description": "Dataset fictif de test et démo, sorties attendues calculées par le moteur." },
         { "id": "training-input-schema", "url": "https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json", "description": "JSON Schema du JSON normalisé présenté par le LLM hôte : profil, activités, journal, objectifs." },
         { "id": "training-input-example", "url": "https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.example.json", "description": "Exemple d'entrée conforme au schéma." },
         { "id": "data-contract", "url": "https://raw.githubusercontent.com/jn-prod/training/master/contrat.md", "description": "Contrat de données : consommé/produit, marqueurs, score neutre, connexion par l'hôte, consentement, licences." }
