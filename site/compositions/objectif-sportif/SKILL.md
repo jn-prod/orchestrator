@@ -40,7 +40,7 @@ Consentement : défaut fermé, déclaré côté mémoire externe. Vérifier avan
 
 ## Compétences composées
 
-1. **Événements outdoor** — découverte sur sources publiques distribuées, résultats normalisés, provenance par champ, états Vérifié / Annoncé / Incertain / Périmé, inconnues explicites, couverture toujours partielle. Aucun contournement d'anti-bot, aucun login, aucune inscription automatique.
+1. **Événements outdoor** — fiabilisation générique des recherches d'événements (VTT, trail, gravel, randonnée pédestre) en France au minimum, sur sources publiques distribuées, résultats normalisés, provenance par champ, états Vérifié / Annoncé / Incertain / Périmé, inconnues explicites, couverture toujours partielle. Aucun contournement d'anti-bot, aucun login, aucune inscription automatique.
 2. **Entraînement** — règles pures déterministes, recalcul depuis le brut quand les entrées le permettent, règle de croisement : blessure ou maladie déclarée au journal = lecture rouge, quel que soit le plan. Lecture éducative, jamais prescription, jamais « coach ».
 3. **Nutrition** — assertions sourcées et datées, vérification produit, évaluation restaurant, traces « peut contenir ». Citer, vérifier la fraîcheur, ne jamais garantir, pas de conseil médical.
 
