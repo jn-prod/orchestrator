@@ -65,7 +65,7 @@
         { "id": "data-contract", "url": "https://raw.githubusercontent.com/jn-prod/training/master/contrat.md", "description": "Contrat de données : consommé/produit, marqueurs, score neutre, connexion par l'hôte, consentement, licences." }
       ],
       "skills": [
-        { "id": "training", "url": "https://raw.githubusercontent.com/jn-prod/training/master/skills/training/SKILL.md", "description": "Lecture du jour : procédure complète, contrat de données en § 0, règles de calcul et de croisement." }
+        { "id": "daily-read", "url": "https://raw.githubusercontent.com/jn-prod/training/master/skills/daily-read/SKILL.md", "description": "Lecture du jour : procédure complète, contrat de données en § 0, règles de calcul et de croisement." }
       ],
       "licenses": [
         { "scope": "contenus (skill, méthode, llms.txt, contrat, docs)", "license": "CC BY 4.0", "attribution": "Training — Nicolas Jouanno" },
@@ -140,7 +140,7 @@
       "skills": [
         { "id": "objectif-sportif", "url": "https://agents.nicolasjouanno.com/compositions/objectif-sportif/SKILL.md", "description": "Skill chapeau de la composition : procédure traversant les trois domaines, publié par le registre." },
         { "id": "gluten-check", "url": "https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md", "description": "Vérifier si un produit est sans gluten d'après son étiquette." },
-        { "id": "training", "url": "https://raw.githubusercontent.com/jn-prod/training/master/skills/training/SKILL.md", "description": "Lecture du jour : charge objective croisée avec le journal, règle de croisement." },
+        { "id": "daily-read", "url": "https://raw.githubusercontent.com/jn-prod/training/master/skills/daily-read/SKILL.md", "description": "Lecture du jour : charge objective croisée avec le journal, règle de croisement." },
         { "id": "discovery", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/discovery/SKILL.md", "description": "Fiabilisation générique des recherches d'événements outdoor (VTT, trail, gravel, randonnée pédestre) en France au minimum, sur sources publiques distribuées." }
       ]
     }
