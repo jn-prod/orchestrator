@@ -20,7 +20,7 @@ Composition expérimentale déclarée au registre `https://agents.nicolasjouanno
 | Domaine | Statut | Point d'entrée | Skill | Ressource |
 |---|---|---|---|---|
 | Nutrition | vivant | https://gluten.nicolasjouanno.com/llms.txt (EN : https://gluten.nicolasjouanno.com/en/llms.txt) | https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md | https://gluten.nicolasjouanno.com/world-model.json |
-| Entraînement | expérimental | https://raw.githubusercontent.com/jn-prod/training/master/docs/llms.txt | https://raw.githubusercontent.com/jn-prod/training/master/skills/daily-read/SKILL.md | https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json |
+| Entraînement | expérimental | https://raw.githubusercontent.com/jn-prod/training/master/llms.txt | https://raw.githubusercontent.com/jn-prod/training/master/skills/daily-read/SKILL.md | https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json |
 | Événements outdoor | expérimental | https://outdoor.nicolasjouanno.com/llms.txt | https://outdoor.nicolasjouanno.com/skills/discovery/SKILL.md | https://outdoor.nicolasjouanno.com/schemas/event.schema.json |
 
 Lire le point d'entrée ou le skill de chaque domaine avant de l'utiliser ; ne pas recopier leur contenu ici, les référencer.
