@@ -34,9 +34,17 @@ Contexte de référence ouvert sur le sans-gluten en France et dans l'UE : asser
 
 Citez l'id et l'URL de chaque assertion utilisée ; ne présentez pas un fait comme actuel après sa date de revue sans relire sa source ; distinguez fait, donnée, interprétation et inconnue.
 
-### Entraînement (en préparation)
+### Entraînement (expérimental)
 
-Lecture de l'état de forme et préparation d'objectif. Repo du domaine : [jn-prod/training](https://github.com/jn-prod/training), référencé sans point d'entrée déclaré pour l'instant : ne rien en déduire, ne pas inventer de procédure. L'état personnel restera chez l'utilisateur.
+Compétence de lecture d'entraînement : croiser la charge objective (TSS, CTL/ATL/TSB) avec la disponibilité subjective du journal, et lire le jour — vert, ambre, rouge, et pourquoi. Expérimental : contrat, schéma d'entrée et skill unique, distribution en skill seul, pas d'application ni de service. L'utilisateur déclare ses sources à son LLM ; le LLM hôte connecte et présente un JSON normalisé ; le domaine ne fait que la compétence, sans état personnel. Lecture éducative, jamais prescription, jamais « coach ». Le contenu vit dans le repo du domaine ; ce registre ne fait que le référencer.
+
+- [Point d'entrée du domaine](https://raw.githubusercontent.com/jn-prod/training/master/llms.txt) — procédure en ligne pour un client qui ne lit qu'une URL
+- Skill : [training](https://raw.githubusercontent.com/jn-prod/training/master/skills/training/SKILL.md)
+- [Schéma d'entrée](https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json) : JSON normalisé présenté par le LLM hôte ; [exemple conforme](https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.example.json)
+- [Contrat de données](https://raw.githubusercontent.com/jn-prod/training/master/contrat.md) : consommé/produit, marqueurs, score neutre déclaré, connexion et consentement côté hôte
+- Source : [jn-prod/training](https://github.com/jn-prod/training). Contenus sous CC BY 4.0 (citer « Training — Nicolas Jouanno »), code et schéma MIT.
+
+Un jour de journal absent donne un score neutre déclaré, jamais présenté comme mesuré ; blessure ou maladie au journal = lecture rouge, quel que soit le plan.
 
 ### Événements outdoor (expérimental)
 
@@ -46,7 +54,7 @@ Découverte d'événements outdoor (randonnées VTT en premier) sur sources publ
 - Skill : [vtt-discovery](https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md)
 - [Schéma d'événement v0.1.0](https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json) : format de restitution, provenance par champ, contradictions, inconnues
 - Exemples réels : [réponse complète](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-vannes-fevrier-2027.json), [cas durs](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/evenements-cas-durs.json)
-- Source : [jn-prod/outdoor](https://github.com/jn-prod/outdoor). Licence du skill et du schéma à trancher.
+- Source : [jn-prod/outdoor](https://github.com/jn-prod/outdoor). Contenus (skill, docs, llms.txt) sous CC BY 4.0 (citer « outdoor, domaine événements — Nicolas Jouanno »), schémas et exemples JSON MIT.
 
 ## Compositions
 
@@ -60,9 +68,15 @@ Vérifier si un produit vendu en France ou dans l'UE contient du gluten, d'aprè
 
 Verdict prudent : contient / doute / probablement sans gluten, le plus prudent l'emporte ; règles et assertions citées, inconnues explicites. Pas de conseil médical, pas de garantie : « probablement sans gluten » est le meilleur verdict possible.
 
-### `objectif-sportif` (en préparation)
+### `objectif-sportif` (expérimentale)
 
-« Objectif sportif » traversera les trois domaines : un sportif cœliaque déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. Aujourd'hui : nutrition vivant, événements expérimental, entraînement en préparation ; aucun point d'entrée de composition n'est déclaré pour l'instant, ne rien en déduire.
+« Objectif sportif » traverse les trois domaines : un sportif cœliaque ou sans gluten déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. Expérimentale : nutrition vivant, entraînement et événements expérimentaux. Le skill chapeau est publié par ce registre ; les compétences restent dans leurs domaines, l'état personnel dans la mémoire externe déclarée par l'utilisateur à son LLM.
+
+- Procédure : skill chapeau [objectif-sportif](https://agents.nicolasjouanno.com/compositions/objectif-sportif/SKILL.md), qui compose les skills de domaine [vtt-discovery](https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md), [training](https://raw.githubusercontent.com/jn-prod/training/master/skills/training/SKILL.md) et [gluten-check](https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md).
+- Points d'entrée des domaines : [nutrition FR](https://gluten.nicolasjouanno.com/llms.txt) ([EN](https://gluten.nicolasjouanno.com/en/llms.txt)), [entraînement](https://raw.githubusercontent.com/jn-prod/training/master/llms.txt), [événements outdoor](https://raw.githubusercontent.com/jn-prod/outdoor/main/llms.txt).
+- Ressources : [world-model.json](https://gluten.nicolasjouanno.com/world-model.json), [schéma d'entrée entraînement](https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json), [schéma d'événement](https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json).
+
+Plan daté et sourcé de bout en bout, inconnues explicites, décisions séparées des propositions ; aucune inscription automatique, aucun plan persisté. Pas de conseil médical, pas de prescription, pas de garantie sans gluten.
 
 ## Définitions d'agents
 
