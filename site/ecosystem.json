@@ -77,20 +77,21 @@
       "id": "evenements-outdoor",
       "name": "Événements outdoor",
       "status": "experimental",
-      "description": "Découverte d'événements outdoor (randonnées VTT en premier) sur sources distribuées : résultats normalisés, sourcés, dédupliqués, inconnues explicites, sans promesse d'exhaustivité. Expérimental : précision de la procédure testée sur demandes réelles hors saison (décembre 2026), couverture en saison à prouver par un retest au printemps 2027 avant tout passage à vivant. Le contenu vit dans le repo du domaine ; le registre ne fait que le référencer.",
+      "description": "Fiabilisation générique des recherches d'événements outdoor — VTT, trail, gravel, randonnée pédestre — en France au minimum, sur sources publiques distribuées : résultats normalisés, sourcés, dédupliqués, inconnues explicites, sans promesse d'exhaustivité, aucun inventaire ni calendrier maintenu. Expérimental : précision de la procédure testée sur demandes réelles hors saison (décembre 2026), couverture en saison à prouver par un retest au printemps 2027 avant tout passage à vivant. Le contenu vit dans le repo du domaine ; le registre ne fait que le référencer.",
       "canonicalBase": "https://raw.githubusercontent.com/jn-prod/outdoor/main",
       "repository": "https://github.com/jn-prod/outdoor",
       "entrypoints": [
         { "rel": "llms", "lang": "fr", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/llms.txt" }
       ],
       "resources": [
-        { "id": "event-schema", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json", "description": "Schéma v0.1.0 d'une réponse de découverte : critères, couverture, événements avec provenance par champ, contradictions et inconnues." },
+        { "id": "event-schema", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json", "description": "Schéma v0.2.0 d'une réponse de découverte : critères, couverture, événements avec provenance par champ, contradictions et inconnues." },
         { "id": "event-fixtures-schema", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event-fixtures.schema.json", "description": "Validation d'événements isolés de test via les définitions du schéma d'événement." },
         { "id": "example-response", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-vannes-fevrier-2027.json", "description": "Exemple réel de réponse complète (report, date contradictoire, annonce simple)." },
-        { "id": "example-hard-cases", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/evenements-cas-durs.json", "description": "Cas durs réels : date déduite, rayon limite, source communale seule, prix contradictoire." }
+        { "id": "example-hard-cases", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/evenements-cas-durs.json", "description": "Cas durs réels : date déduite, rayon limite, source communale seule, prix contradictoire." },
+        { "id": "example-france-multi-discipline", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-france-trail-gravel-rando.json", "description": "Exemple : réponse France, trail, gravel et randonnée pédestre." }
       ],
       "skills": [
-        { "id": "vtt-discovery", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md", "description": "Trouver des randonnées VTT publiées sur des sources publiques distribuées, selon date, lieu, rayon, distances et discipline." }
+        { "id": "outdoor-discovery", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md", "description": "Fiabiliser une recherche d'événements outdoor — VTT, trail, gravel, randonnée pédestre — en France au minimum, sur sources publiques distribuées, selon date, zone, distances, dénivelé et discipline." }
       ],
       "licenses": [
         { "scope": "contenus (skill, docs, llms.txt)", "license": "CC BY 4.0", "attribution": "outdoor, domaine événements — Nicolas Jouanno" },
@@ -134,13 +135,13 @@
       "resources": [
         { "id": "world-model", "url": "https://gluten.nicolasjouanno.com/world-model.json", "description": "Assertions nutrition sourcées et datées, sources résolues." },
         { "id": "training-input-schema", "url": "https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json", "description": "JSON Schema de l'entrée normalisée du domaine entraînement." },
-        { "id": "event-schema", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json", "description": "Schéma v0.1.0 d'une réponse de découverte d'événements, provenance par champ et inconnues." }
+        { "id": "event-schema", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json", "description": "Schéma v0.2.0 d'une réponse de découverte d'événements, provenance par champ et inconnues." }
       ],
       "skills": [
         { "id": "objectif-sportif", "url": "https://agents.nicolasjouanno.com/compositions/objectif-sportif/SKILL.md", "description": "Skill chapeau de la composition : procédure traversant les trois domaines, publié par le registre." },
         { "id": "gluten-check", "url": "https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md", "description": "Vérifier si un produit est sans gluten d'après son étiquette." },
         { "id": "training", "url": "https://raw.githubusercontent.com/jn-prod/training/master/skills/training/SKILL.md", "description": "Lecture du jour : charge objective croisée avec le journal, règle de croisement." },
-        { "id": "vtt-discovery", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md", "description": "Découverte d'événements outdoor sur sources publiques distribuées." }
+        { "id": "outdoor-discovery", "url": "https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md", "description": "Fiabilisation générique des recherches d'événements outdoor (VTT, trail, gravel, randonnée pédestre) en France au minimum, sur sources publiques distribuées." }
       ]
     }
   ]

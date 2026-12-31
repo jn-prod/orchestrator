@@ -48,12 +48,12 @@ Un jour de journal absent donne un score neutre déclaré, jamais présenté com
 
 ### Événements outdoor (expérimental)
 
-Découverte d'événements outdoor (randonnées VTT en premier) sur sources publiques distribuées, résultats sourcés et inconnues explicites, sans promesse d'exhaustivité. Expérimental : précision de la procédure testée hors saison, couverture en saison à prouver au printemps 2027. Ne présentez jamais un résultat comme exhaustif ni un événement incertain comme confirmé. Le contenu vit dans le repo du domaine ; ce registre ne fait que le référencer.
+Fiabilisation générique des recherches d'événements outdoor — VTT, trail, gravel, randonnée pédestre — en France au minimum, sur sources publiques distribuées : résultats normalisés, sourcés, dédupliqués, inconnues explicites, sans promesse d'exhaustivité, aucun inventaire ni calendrier maintenu. Expérimental : précision de la procédure testée hors saison, couverture en saison à prouver au printemps 2027. Ne présentez jamais un résultat comme exhaustif ni un événement incertain comme confirmé. Le contenu vit dans le repo du domaine ; ce registre ne fait que le référencer.
 
 - [Point d'entrée du domaine](https://raw.githubusercontent.com/jn-prod/outdoor/main/llms.txt) — procédure et règles dures
-- Skill : [vtt-discovery](https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md)
-- [Schéma d'événement v0.1.0](https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json) : format de restitution, provenance par champ, contradictions, inconnues
-- Exemples réels : [réponse complète](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-vannes-fevrier-2027.json), [cas durs](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/evenements-cas-durs.json)
+- Skill : [outdoor-discovery](https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md)
+- [Schéma d'événement v0.2.0](https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json) : format de restitution, provenance par champ, contradictions, inconnues
+- Exemples réels : [réponse complète](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-vannes-fevrier-2027.json), [cas durs](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/evenements-cas-durs.json), [réponse France, trail, gravel et randonnée](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-france-trail-gravel-rando.json)
 - Source : [jn-prod/outdoor](https://github.com/jn-prod/outdoor). Contenus (skill, docs, llms.txt) sous CC BY 4.0 (citer « outdoor, domaine événements — Nicolas Jouanno »), schémas et exemples JSON MIT.
 
 ## Compositions
@@ -72,7 +72,7 @@ Verdict prudent : contient / doute / probablement sans gluten, le plus prudent l
 
 « Objectif sportif » traverse les trois domaines : un sportif cœliaque ou sans gluten déclare un objectif, trouve les événements qui le préparent, lit son état de forme et prépare la nutrition de chaque déplacement. Expérimentale : nutrition vivant, entraînement et événements expérimentaux. Le skill chapeau est publié par ce registre ; les compétences restent dans leurs domaines, l'état personnel dans la mémoire externe déclarée par l'utilisateur à son LLM.
 
-- Procédure : skill chapeau [objectif-sportif](https://agents.nicolasjouanno.com/compositions/objectif-sportif/SKILL.md), qui compose les skills de domaine [vtt-discovery](https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md), [training](https://raw.githubusercontent.com/jn-prod/training/master/skills/training/SKILL.md) et [gluten-check](https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md).
+- Procédure : skill chapeau [objectif-sportif](https://agents.nicolasjouanno.com/compositions/objectif-sportif/SKILL.md), qui compose les skills de domaine [outdoor-discovery](https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md), [training](https://raw.githubusercontent.com/jn-prod/training/master/skills/training/SKILL.md) et [gluten-check](https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md).
 - Points d'entrée des domaines : [nutrition FR](https://gluten.nicolasjouanno.com/llms.txt) ([EN](https://gluten.nicolasjouanno.com/en/llms.txt)), [entraînement](https://raw.githubusercontent.com/jn-prod/training/master/llms.txt), [événements outdoor](https://raw.githubusercontent.com/jn-prod/outdoor/main/llms.txt).
 - Ressources : [world-model.json](https://gluten.nicolasjouanno.com/world-model.json), [schéma d'entrée entraînement](https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json), [schéma d'événement](https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json).
 
