@@ -57,7 +57,7 @@
       "canonicalBase": "https://raw.githubusercontent.com/jn-prod/training/master",
       "repository": "https://github.com/jn-prod/training",
       "entrypoints": [
-        { "rel": "llms", "lang": "fr", "url": "https://raw.githubusercontent.com/jn-prod/training/master/docs/llms.txt" }
+        { "rel": "llms", "lang": "fr", "url": "https://raw.githubusercontent.com/jn-prod/training/master/llms.txt" }
       ],
       "resources": [
         { "id": "training-input-schema", "url": "https://raw.githubusercontent.com/jn-prod/training/master/schemas/training-input.schema.json", "description": "JSON Schema du JSON normalisé présenté par le LLM hôte : profil, activités, journal, objectifs." },
