@@ -6,7 +6,7 @@
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "test": "node --test",
     "check": "node --check src/orchestrator.mjs && node --check src/adapters/github-ticketing.mjs && node --check examples/fixtures.mjs && node --check examples/minimal-run.mjs && node --check test/integration/orchestrator.integration.test.mjs && node --check scripts/validate-agent-registry.mjs && pnpm validate:registry",
